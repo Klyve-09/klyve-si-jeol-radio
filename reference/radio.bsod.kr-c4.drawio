@@ -1,0 +1,1356 @@
+<mxfile compressed='false' host='Electron' pages='9'>
+
+
+
+
+
+
+
+
+
+<diagram id='deployment' name='배포 · 운영 환경'>
+    <mxGraphModel arrows='1' background='#FFFFFF' connect='1' dx='1120' dy='960' fold='1' grid='0' gridSize='10' guides='1' math='0' page='1' pageHeight='960' pageScale='1' pageWidth='1120' shadow='0' tooltips='1'>
+      <root>
+        <mxCell id='0'/>
+        <mxCell id='1' parent='0'/>
+        <mxCell id='title' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=29;fontColor=#193249;align=left;fontStyle=1;' value='radio.bsod.kr 운영 배포도' vertex='1'>
+          <mxGeometry as='geometry' height='40' width='1020' x='50' y='43'/>
+        </mxCell>
+        <mxCell id='rule' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='122'/>
+        </mxCell>
+        <mxCell id='client-boundary' parent='1' style='rounded=0;fillColor=#F5F7FA;strokeColor=#DCE4EB;strokeWidth=1;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='103' width='332' x='392.0' y='141.0'/>
+        </mxCell>
+        <mxCell id='cf-boundary' parent='1' style='rounded=0;fillColor=#F5F7FA;strokeColor=#DCE4EB;strokeWidth=1;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='274' width='516' x='303.0' y='469.0'/>
+        </mxCell>
+        <mxCell id='browser' parent='1' style='rounded=1;arcSize=23;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;spacing=5;strokeWidth=1;strokeColor=#BDD6EC;fillColor=#E6F2FD;fontSize=15;fontColor=#145D9E;' value='브라우저 · 웹 플레이어' vertex='1'>
+          <mxGeometry as='geometry' height='53' width='183' x='406.0' y='170.0'/>
+        </mxCell>
+        <mxCell id='vlc' parent='1' style='rounded=1;arcSize=23;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;spacing=5;strokeWidth=1;strokeColor=#BDD6EC;fillColor=#E6F2FD;fontSize=15;fontColor=#145D9E;' value='VLC' vertex='1'>
+          <mxGeometry as='geometry' height='53' width='96' x='614.0' y='170.0'/>
+        </mxCell>
+        <mxCell id='pages' parent='1' style='rounded=1;arcSize=23;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;spacing=5;strokeWidth=1;strokeColor=#BDD6EC;fillColor=#E6F2FD;fontSize=15;fontColor=#145D9E;' value='Pages · 정적 파일 호스팅' vertex='1'>
+          <mxGeometry as='geometry' height='60' width='208' x='319.0' y='509.0'/>
+        </mxCell>
+        <mxCell id='api' parent='1' style='rounded=1;arcSize=23;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;spacing=5;strokeWidth=1;strokeColor=#BDD6EC;fillColor=#E6F2FD;fontSize=15;fontColor=#145D9E;' value='Pages Functions · 주소 조회 API' vertex='1'>
+          <mxGeometry as='geometry' height='60' width='236' x='558.0' y='509.0'/>
+        </mxCell>
+        <mxCell id='stream' parent='1' style='rounded=1;arcSize=23;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;spacing=5;strokeWidth=1;strokeColor=#BDD6EC;fillColor=#E6F2FD;fontSize=15;fontColor=#145D9E;' value='방송 스트림 서버' vertex='1'>
+          <mxGeometry as='geometry' height='60' width='189' x='866.0' y='509.0'/>
+        </mxCell>
+        <mxCell id='kv' parent='1' style='shape=cylinder3;size=13;boundedLbl=1;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;spacing=5;strokeWidth=1;strokeColor=#BDD6EC;fillColor=#E6F2FD;fontSize=15;fontColor=#145D9E;' value='Workers KV · 주소 캐시' vertex='1'>
+          <mxGeometry as='geometry' height='66' width='171' x='634.0' y='655.0'/>
+        </mxCell>
+        <mxCell id='kbs' parent='1' style='rounded=1;arcSize=23;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;spacing=5;strokeWidth=1;strokeColor=#BDD6EC;fillColor=#E6F2FD;fontSize=15;fontColor=#145D9E;' value='별도 KBS URL 조회 Worker' vertex='1'>
+          <mxGeometry as='geometry' height='50' width='234' x='257.0' y='835.0'/>
+        </mxCell>
+        <mxCell id='station' parent='1' style='rounded=1;arcSize=23;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;spacing=5;strokeWidth=1;strokeColor=#BDD6EC;fillColor=#E6F2FD;fontSize=15;fontColor=#145D9E;' value='방송사 주소 조회 API' vertex='1'>
+          <mxGeometry as='geometry' height='50' width='216' x='512.0' y='835.0'/>
+        </mxCell>
+        <mxCell edge='1' id='page-request' parent='1' source='browser' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=9;endArrow=open;endFill=0;endSize=6;strokeColor=#647482;strokeWidth=1.2;exitX=0.262295082;exitY=1;exitPerimeter=0;entryX=0.173076923;entryY=0;entryPerimeter=0;' target='pages'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='454.0' y='284.0'/>
+              <mxPoint x='136.0' y='284.0'/>
+              <mxPoint x='136.0' y='442.0'/>
+              <mxPoint x='355.0' y='442.0'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='url-request' parent='1' source='browser' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=9;endArrow=open;endFill=0;endSize=6;strokeColor=#647482;strokeWidth=1.2;exitX=0.513661202;exitY=1;exitPerimeter=0;entryX=0.152542373;entryY=0;entryPerimeter=0;' target='api'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='500.0' y='303.0'/>
+              <mxPoint x='316.0' y='303.0'/>
+              <mxPoint x='316.0' y='417.0'/>
+              <mxPoint x='594.0' y='417.0'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='vlc-request' parent='1' source='vlc' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=9;endArrow=open;endFill=0;endSize=6;strokeColor=#647482;strokeWidth=1.2;exitX=0.270833333;exitY=1;exitPerimeter=0;entryX=0.673728814;entryY=0;entryPerimeter=0;' target='api'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='640.0' y='303.0'/>
+              <mxPoint x='717.0' y='303.0'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='vlc-media' parent='1' source='vlc' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=9;endArrow=open;endFill=0;endSize=6;exitX=0.677083333;exitY=1;exitPerimeter=0;entryX=0.634920635;entryY=0;entryPerimeter=0;jumpStyle=arc;jumpSize=10;strokeColor=#116651;strokeWidth=1.6;' target='stream'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='679.0' y='284.0'/>
+              <mxPoint x='986.0' y='284.0'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='browser-media' parent='1' source='browser' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=9;endArrow=open;endFill=0;endSize=6;exitX=0.765027322;exitY=1;exitPerimeter=0;entryX=0.296296296;entryY=0;entryPerimeter=0;jumpStyle=arc;jumpSize=10;strokeColor=#116651;strokeWidth=1.6;' target='stream'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='546.0' y='391.0'/>
+              <mxPoint x='922.0' y='391.0'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='kv-access' parent='1' source='api' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=9;endArrow=open;endFill=0;endSize=6;strokeColor=#647482;strokeWidth=1.2;exitX=0.684322034;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='kv'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='kbs-access' parent='1' source='api' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=9;endArrow=open;endFill=0;endSize=6;strokeColor=#647482;strokeWidth=1.2;exitX=0.131355932;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='kbs'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='589.0' y='768.0'/>
+              <mxPoint x='374.0' y='768.0'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='station-access' parent='1' source='api' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=9;endArrow=open;endFill=0;endSize=6;strokeColor=#647482;strokeWidth=1.2;exitX=0.262711864;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='station'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell id='client-title' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;spacing=0;fontSize=13;fontColor=#485C70;fontStyle=1;connectable=0;' value='사용자 기기' vertex='1'>
+          <mxGeometry as='geometry' height='19' width='304' x='406.0' y='145.0'/>
+        </mxCell>
+        <mxCell id='cf-title' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;spacing=0;fontSize=13;fontColor=#485C70;fontStyle=1;connectable=0;' value='Cloudflare · radio.bsod.kr' vertex='1'>
+          <mxGeometry as='geometry' height='21' width='190' x='388.0' y='475.0'/>
+        </mxCell>
+        <mxCell id='page-label' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;rounded=1;arcSize=95;strokeColor=#73A9DB;strokeWidth=1.1;fillColor=#FFFFFF;fontColor=#145D9E;fontSize=12.5;spacing=3;connectable=0;' value='HTTPS · 페이지 요청' vertex='1'>
+          <mxGeometry as='geometry' height='26' width='144' x='64.0' y='333.0'/>
+        </mxCell>
+        <mxCell id='url-label' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;rounded=1;arcSize=95;strokeColor=#73A9DB;strokeWidth=1.1;fillColor=#FFFFFF;fontColor=#145D9E;fontSize=12.5;spacing=3;connectable=0;' value='HTTPS · /api/url → JSON' vertex='1'>
+          <mxGeometry as='geometry' height='26' width='171' x='230.5' y='333.0'/>
+        </mxCell>
+        <mxCell id='browser-media-label' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;rounded=1;arcSize=95;strokeWidth=1.1;fillColor=#FFFFFF;fontSize=12.5;spacing=3;connectable=0;fontColor=#116651;strokeColor=#78AF9B;' value='직접 연결 · 재생 목록과 음원' vertex='1'>
+          <mxGeometry as='geometry' height='26' width='196' x='421.0' y='333.0'/>
+        </mxCell>
+        <mxCell id='vlc-label' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;rounded=1;arcSize=95;strokeColor=#73A9DB;strokeWidth=1.1;fillColor=#FFFFFF;fontColor=#145D9E;fontSize=12.5;spacing=3;connectable=0;' value='HTTPS · /stream → 302' vertex='1'>
+          <mxGeometry as='geometry' height='26' width='162' x='636.0' y='333.0'/>
+        </mxCell>
+        <mxCell id='vlc-media-label' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;rounded=1;arcSize=95;strokeWidth=1.1;fillColor=#FFFFFF;fontSize=12.5;spacing=3;connectable=0;fontColor=#116651;strokeColor=#78AF9B;' value='302 이후 직접 연결 · 재생 목록과 음원' vertex='1'>
+          <mxGeometry as='geometry' height='26' width='227' x='828.5' y='333.0'/>
+        </mxCell>
+        <mxCell id='kv-label' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;rounded=1;arcSize=95;strokeColor=#73A9DB;strokeWidth=1.1;fillColor=#FFFFFF;fontColor=#145D9E;fontSize=12.5;spacing=3;connectable=0;' value='KV 바인딩 · 주소 읽기/쓰기' vertex='1'>
+          <mxGeometry as='geometry' height='26' width='177' x='631.0' y='599.0'/>
+        </mxCell>
+        <mxCell id='kbs-label' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;rounded=1;arcSize=95;strokeColor=#73A9DB;strokeWidth=1.1;fillColor=#FFFFFF;fontColor=#145D9E;fontSize=12.5;spacing=3;connectable=0;' value='HTTPS · KBS 주소 조회' vertex='1'>
+          <mxGeometry as='geometry' height='26' width='168' x='290.0' y='785.0'/>
+        </mxCell>
+        <mxCell id='station-label' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;align=center;rounded=1;arcSize=95;strokeColor=#73A9DB;strokeWidth=1.1;fillColor=#FFFFFF;fontColor=#145D9E;fontSize=12.5;spacing=3;connectable=0;' value='HTTPS · 방송사 주소 조회' vertex='1'>
+          <mxGeometry as='geometry' height='26' width='180' x='530.0' y='785.0'/>
+        </mxCell>
+      <mxCell id='layout-heading' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=14;fontColor=#195C97;align=left;fontStyle=1;' value='배포 · 운영 환경' vertex='1'><mxGeometry as='geometry' height='20' width='1020' x='50' y='20'/></mxCell><mxCell id='layout-summary' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=15;fontColor=#4D6276;align=left;fontStyle=0;' value='브라우저와 VLC가 재생 주소를 받아 방송 스트림 서버에 연결하는 경로입니다.' vertex='1'><mxGeometry as='geometry' height='24' width='1018' x='51' y='87'/></mxCell><mxCell id='layout-footer-rule' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'><mxGeometry as='geometry' height='1' width='1020' x='50' y='915'/></mxCell><mxCell id='layout-footer-text' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=left;fontStyle=0;' value='공개 요청 경로 기준  ·  초록색은 방송 스트림 서버에 직접 연결하는 경로' vertex='1'><mxGeometry as='geometry' height='18' width='935' x='50' y='923'/></mxCell><mxCell id='layout-page-number' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=right;fontStyle=0;' value='1 / 9' vertex='1'><mxGeometry as='geometry' height='18' width='85' x='985' y='923'/></mxCell></root>
+    </mxGraphModel>
+  </diagram><diagram id='server-topology' name='서버 구성'>
+    <mxGraphModel arrows='1' background='#FFFFFF' connect='1' dx='1120' dy='900' fold='1' grid='0' gridSize='10' guides='1' math='0' page='1' pageHeight='900' pageScale='1' pageWidth='1120' shadow='0' tooltips='1'>
+      <root>
+        <mxCell id='0'/>
+        <mxCell id='1' parent='0'/>
+        <mxCell id='g1' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=14;fontColor=#195C97;align=left;fontStyle=1;' value='서버 구성' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='1020' x='50' y='20'/>
+        </mxCell>
+        <mxCell id='g2' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=29;fontColor=#193249;align=left;fontStyle=1;' value='Cloudflare와 외부 방송 서비스' vertex='1'>
+          <mxGeometry as='geometry' height='40' width='1020' x='50' y='43'/>
+        </mxCell>
+        <mxCell id='g3' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=15;fontColor=#4D6276;align=left;fontStyle=0;' value='정적 파일, 재생 주소, 미디어 데이터가 각각 어느 서버에서 제공되는지 표시합니다.' vertex='1'>
+          <mxGeometry as='geometry' height='24' width='1018' x='51' y='87'/>
+        </mxCell>
+        <mxCell id='g4' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='122'/>
+        </mxCell>
+        <mxCell id='g5' parent='1' style='rounded=0;dashed=1;dashPattern=7 4;fillColor=#F5F8FC;strokeColor=#A6BBCD;strokeWidth=1.25;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='367' width='740' x='65.0' y='280'/>
+        </mxCell>
+        <mxCell id='g6' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=14;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='Cloudflare · radio.bsod.kr' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='220' x='324.0' y='289'/>
+        </mxCell>
+        <mxCell id='g7' parent='1' style='rounded=0;dashed=1;dashPattern=7 4;fillColor=#F5F8FC;strokeColor=#A6BBCD;strokeWidth=1.25;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='367' width='230' x='825.0' y='280'/>
+        </mxCell>
+        <mxCell id='g8' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=14;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='외부 서버' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='100' x='934.0' y='289'/>
+        </mxCell>
+        <mxCell id='client' parent='1' style='rounded=1;arcSize=18;fillColor=#F1F4F8;strokeColor=#BDCBD8;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='67' width='328' x='396.0' y='142'/>
+        </mxCell>
+        <mxCell id='g9' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='사용자 기기' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='312' x='404.0' y='150'/>
+        </mxCell>
+        <mxCell id='g10' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='브라우저 · VLC' vertex='1'>
+          <mxGeometry as='geometry' height='30' width='312' x='404.0' y='174'/>
+        </mxCell>
+        <mxCell id='pages' parent='1' style='rounded=1;arcSize=18;fillColor=#E6F2FD;strokeColor=#A5C7E6;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='102' width='235' x='96.0' y='344'/>
+        </mxCell>
+        <mxCell id='g11' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='Cloudflare Pages' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='219' x='104.0' y='352'/>
+        </mxCell>
+        <mxCell id='g12' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='index.html · CSS&#xa;웹 플레이어·내보내기 JavaScript' vertex='1'>
+          <mxGeometry as='geometry' height='65' width='219' x='104.0' y='376'/>
+        </mxCell>
+        <mxCell id='functions' parent='1' style='rounded=1;arcSize=18;fillColor=#E6F2FD;strokeColor=#A5C7E6;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='110' width='340' x='425.0' y='344'/>
+        </mxCell>
+        <mxCell id='g13' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='Cloudflare Pages Functions' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='324' x='433.0' y='352'/>
+        </mxCell>
+        <mxCell id='g14' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='/api/url → 200 JSON { url }&#xa;/stream → 302 Location · 조회 실패 → 400' vertex='1'>
+          <mxGeometry as='geometry' height='73' width='324' x='433.0' y='376'/>
+        </mxCell>
+        <mxCell id='kv' parent='1' style='shape=cylinder3;size=13;boundedLbl=1;fillColor=#E6F2FD;strokeColor=#A5C7E6;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='101' width='190' x='585.0' y='521'/>
+        </mxCell>
+        <mxCell id='g15' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='Workers KV' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='174' x='593.0' y='546'/>
+        </mxCell>
+        <mxCell id='g16' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='RADIO_CACHE에 URL 저장&#xa;기본 43,140초' vertex='1'>
+          <mxGeometry as='geometry' height='58' width='174' x='593.0' y='559'/>
+        </mxCell>
+        <mxCell id='cdn' parent='1' style='rounded=1;arcSize=18;fillColor=#F1F4F8;strokeColor=#BDCBD8;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='83' width='199' x='840.0' y='344'/>
+        </mxCell>
+        <mxCell id='g17' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='jsDelivr CDN' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='183' x='848.0' y='352'/>
+        </mxCell>
+        <mxCell id='g18' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='브라우저에 hls.js 제공' vertex='1'>
+          <mxGeometry as='geometry' height='46' width='183' x='848.0' y='376'/>
+        </mxCell>
+        <mxCell id='origin' parent='1' style='rounded=1;arcSize=18;fillColor=#F1F4F8;strokeColor=#BDCBD8;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='101' width='199' x='840.0' y='513'/>
+        </mxCell>
+        <mxCell id='g19' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='방송 스트림 서버' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='183' x='848.0' y='521'/>
+        </mxCell>
+        <mxCell id='g20' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='재생 목록·미디어 조각&#xa;또는 연속 오디오 전송' vertex='1'>
+          <mxGeometry as='geometry' height='64' width='183' x='848.0' y='545'/>
+        </mxCell>
+        <mxCell id='kbs' parent='1' style='rounded=1;arcSize=18;fillColor=#F1F4F8;strokeColor=#BDCBD8;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='88' width='287' x='126.0' y='733'/>
+        </mxCell>
+        <mxCell id='g21' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='별도 KBS URL 조회 Worker' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='271' x='134.0' y='741'/>
+        </mxCell>
+        <mxCell id='g22' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='kbs-api-proxy.bsod.workers.dev' vertex='1'>
+          <mxGeometry as='geometry' height='51' width='271' x='134.0' y='765'/>
+        </mxCell>
+        <mxCell id='provider' parent='1' style='rounded=1;arcSize=18;fillColor=#F1F4F8;strokeColor=#BDCBD8;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='88' width='261' x='452.0' y='733'/>
+        </mxCell>
+        <mxCell id='g23' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='방송사 주소 조회 API' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='245' x='460.0' y='741'/>
+        </mxCell>
+        <mxCell id='g24' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='예  ·  MBC 본사, SBS 본사' vertex='1'>
+          <mxGeometry as='geometry' height='51' width='245' x='460.0' y='765'/>
+        </mxCell>
+        <mxCell edge='1' id='g25' parent='1' source='client' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.143292683;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='pages'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='443.0' y='236'/>
+              <mxPoint x='213.5' y='236'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g26' parent='1' source='client' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.411585366;exitY=1;exitPerimeter=0;entryX=0.402941176;entryY=0;entryPerimeter=0;' target='functions'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='531.0' y='244'/>
+              <mxPoint x='562.0' y='244'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g27' parent='1' source='client' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.62195122;exitY=1;exitPerimeter=0;entryX=0.412060302;entryY=0;entryPerimeter=0;' target='cdn'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='600.0' y='254'/>
+              <mxPoint x='922.0' y='254'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g28' parent='1' source='client' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#126753;exitX=0.832317073;exitY=1;exitPerimeter=0;entryX=0.587939698;entryY=0;entryPerimeter=0;' target='origin'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='669.0' y='228'/>
+              <mxPoint x='1042.0' y='228'/>
+              <mxPoint x='1042.0' y='462'/>
+              <mxPoint x='957.0' y='462'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g29' parent='1' source='functions' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.75;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='kv'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g30' parent='1' source='functions' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.141176471;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='kbs'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='473.0' y='687'/>
+              <mxPoint x='269.5' y='687'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g31' parent='1' source='functions' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.341176471;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='provider'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='541.0' y='702'/>
+              <mxPoint x='582.5' y='702'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id='g32' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='HTTPS · 정적 파일' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='143' x='142.0' y='259'/>
+        </mxCell>
+        <mxCell id='g33' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='HTTPS · 주소 조회' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='146' x='489.0' y='259'/>
+        </mxCell>
+        <mxCell id='g34' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='브라우저 · HTTPS' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='136' x='854.0' y='264'/>
+        </mxCell>
+        <mxCell id='g35' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='플레이어가 직접 연결' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='153' x='880.5' y='476'/>
+        </mxCell>
+        <mxCell id='g36' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='KV 바인딩 · 읽기/쓰기' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='172' x='594.0' y='475'/>
+        </mxCell>
+        <mxCell id='g37' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='KBS 동적 주소 · HTTPS' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='178' x='180.5' y='700'/>
+        </mxCell>
+        <mxCell id='g38' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='방송사 동적 주소 · HTTPS' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='186' x='484.0' y='664'/>
+        </mxCell>
+        <mxCell id='g39' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='고정 URL은 템플릿에서 읽어 반환합니다.' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='306' x='101.0' y='500'/>
+        </mxCell>
+        <mxCell id='g40' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=12;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='부산MBC 두 채널의 캐시는 KST 다음 날 00:01까지 유지하도록 설정됩니다.' vertex='1'>
+          <mxGeometry as='geometry' height='29' width='432' x='96.0' y='604'/>
+        </mxCell>
+        <mxCell id='g41' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='855'/>
+        </mxCell>
+        <mxCell id='g42' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=left;fontStyle=0;' value='코드 근거  ·  README.md  /  index.html  /  functions/api/url.js  /  functions/stream.js  /  getUrlCached.js' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='935' x='50' y='863'/>
+        </mxCell>
+        <mxCell id='g43' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=right;fontStyle=0;' value='2 / 9' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='85' x='985' y='863'/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram><diagram id='playback-sequence' name='재생 흐름'>
+    <mxGraphModel arrows='1' background='#FFFFFF' connect='1' dx='1120' dy='980' fold='1' grid='0' gridSize='10' guides='1' math='0' page='1' pageHeight='980' pageScale='1' pageWidth='1120' shadow='0' tooltips='1'>
+      <root>
+        <mxCell id='0'/>
+        <mxCell id='1' parent='0'/>
+        <mxCell id='g1' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=14;fontColor=#195C97;align=left;fontStyle=1;' value='재생 흐름' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='1020' x='50' y='20'/>
+        </mxCell>
+        <mxCell id='g2' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=29;fontColor=#193249;align=left;fontStyle=1;' value='재생 주소를 받은 뒤 방송에 연결' vertex='1'>
+          <mxGeometry as='geometry' height='40' width='1020' x='50' y='43'/>
+        </mxCell>
+        <mxCell id='g3' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=15;fontColor=#4D6276;align=left;fontStyle=0;' value='시간은 위에서 아래로 흐릅니다. 화살표는 요청과 응답이 오가는 방향을 보여 줍니다.' vertex='1'>
+          <mxGeometry as='geometry' height='24' width='1018' x='51' y='87'/>
+        </mxCell>
+        <mxCell id='g4' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='122'/>
+        </mxCell>
+        <mxCell id='g5' parent='1' style='rounded=0;fillColor=#F5F8FC;strokeColor=#A6BBCD;strokeWidth=1.25;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='378' width='986' x='67.0' y='140'/>
+        </mxCell>
+        <mxCell id='g6' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=14;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='브라우저에서 채널 선택' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='956' x='82.0' y='149'/>
+        </mxCell>
+        <mxCell id='web-player' parent='1' style='fillColor=#BDCCD9;strokeColor=none;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='205' width='1' x='219.5' y='227'/>
+        </mxCell>
+        <mxCell id='web-player-header' parent='1' style='rounded=1;arcSize=19;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;fillColor=#E6F2FD;strokeColor=#A5C7E6;fontColor=#172E45;fontSize=14;fontStyle=1;' value='브라우저 · 웹 플레이어' vertex='1'>
+          <mxGeometry as='geometry' height='42' width='224' x='108.0' y='185'/>
+        </mxCell>
+        <mxCell id='web-api' parent='1' style='fillColor=#BDCCD9;strokeColor=none;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='205' width='1' x='559.5' y='227'/>
+        </mxCell>
+        <mxCell id='web-api-header' parent='1' style='rounded=1;arcSize=19;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;fillColor=#E6F2FD;strokeColor=#A5C7E6;fontColor=#172E45;fontSize=14;fontStyle=1;' value='Pages Functions' vertex='1'>
+          <mxGeometry as='geometry' height='42' width='224' x='448.0' y='185'/>
+        </mxCell>
+        <mxCell id='web-origin' parent='1' style='fillColor=#BDCCD9;strokeColor=none;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='205' width='1' x='909.5' y='227'/>
+        </mxCell>
+        <mxCell id='web-origin-header' parent='1' style='rounded=1;arcSize=19;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;fillColor=#E6F2FD;strokeColor=#A5C7E6;fontColor=#172E45;fontSize=14;fontStyle=1;' value='방송 스트림 서버' vertex='1'>
+          <mxGeometry as='geometry' height='42' width='224' x='798.0' y='185'/>
+        </mxCell>
+        <mxCell edge='1' id='g7' parent='1' source='web-player' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#185A94;exitX=0.5;exitY=0.185365854;exitPerimeter=0;entryX=0.5;entryY=0.185365854;entryPerimeter=0;' target='web-api'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell id='g8' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#185A94;fontStyle=1;spacing=0;connectable=0;' value='GET /api/url?stn=…&amp;ch=…' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='314' x='233.0' y='242'/>
+        </mxCell>
+        <mxCell edge='1' id='g9' parent='1' source='web-api' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;dashed=1;dashPattern=5 4;endArrow=open;endSize=6;strokeColor=#185A94;exitX=0.5;exitY=0.409756098;exitPerimeter=0;entryX=0.5;entryY=0.409756098;entryPerimeter=0;' target='web-player'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell id='g10' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#185A94;fontStyle=1;spacing=0;connectable=0;' value='200 JSON { url }' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='314' x='233.0' y='288'/>
+        </mxCell>
+        <mxCell edge='1' id='g11' parent='1' source='web-player' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#126753;exitX=0.5;exitY=0.67804878;exitPerimeter=0;entryX=0.5;entryY=0.67804878;entryPerimeter=0;' target='web-origin'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell id='g12' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#126753;fontStyle=1;spacing=0;connectable=0;' value='반환된 URL로 미디어 요청' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='314' x='558.0' y='343'/>
+        </mxCell>
+        <mxCell edge='1' id='g13' parent='1' source='web-origin' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;dashed=1;dashPattern=5 4;endArrow=open;endSize=6;strokeColor=#126753;exitX=0.5;exitY=0.917073171;exitPerimeter=0;entryX=0.5;entryY=0.917073171;entryPerimeter=0;' target='web-player'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell id='g14' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#126753;fontStyle=1;spacing=0;connectable=0;' value='HLS 재생 목록·조각 또는 연속 오디오' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='314' x='558.0' y='392'/>
+        </mxCell>
+        <mxCell id='g15' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='.m3u8은 네이티브 HLS를 우선 사용하며, 미지원 환경에서는 가능한 경우 hls.js로 재생합니다.' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='940' x='88.0' y='448'/>
+        </mxCell>
+        <mxCell id='g16' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='HTTPS 화면에서 HTTP 주소를 받으면 새 탭 열기를 안내합니다. 주소 조회 오류는 이용 불가로 표시합니다.' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='940' x='88.0' y='477'/>
+        </mxCell>
+        <mxCell id='g17' parent='1' style='rounded=0;fillColor=#F5F8FC;strokeColor=#A6BBCD;strokeWidth=1.25;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='360' width='986' x='67.0' y='538'/>
+        </mxCell>
+        <mxCell id='g18' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=14;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='VLC에서 내보낸 채널 열기' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='956' x='82.0' y='547'/>
+        </mxCell>
+        <mxCell id='vlc-player' parent='1' style='fillColor=#BDCCD9;strokeColor=none;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='211' width='1' x='219.5' y='624'/>
+        </mxCell>
+        <mxCell id='vlc-player-header' parent='1' style='rounded=1;arcSize=19;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;fillColor=#E6F2FD;strokeColor=#A5C7E6;fontColor=#172E45;fontSize=14;fontStyle=1;' value='VLC · M3U 재생목록' vertex='1'>
+          <mxGeometry as='geometry' height='42' width='224' x='108.0' y='582'/>
+        </mxCell>
+        <mxCell id='vlc-api' parent='1' style='fillColor=#BDCCD9;strokeColor=none;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='211' width='1' x='559.5' y='624'/>
+        </mxCell>
+        <mxCell id='vlc-api-header' parent='1' style='rounded=1;arcSize=19;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;fillColor=#E6F2FD;strokeColor=#A5C7E6;fontColor=#172E45;fontSize=14;fontStyle=1;' value='Pages Functions' vertex='1'>
+          <mxGeometry as='geometry' height='42' width='224' x='448.0' y='582'/>
+        </mxCell>
+        <mxCell id='vlc-origin' parent='1' style='fillColor=#BDCCD9;strokeColor=none;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='211' width='1' x='909.5' y='624'/>
+        </mxCell>
+        <mxCell id='vlc-origin-header' parent='1' style='rounded=1;arcSize=19;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;fillColor=#E6F2FD;strokeColor=#A5C7E6;fontColor=#172E45;fontSize=14;fontStyle=1;' value='방송 스트림 서버' vertex='1'>
+          <mxGeometry as='geometry' height='42' width='224' x='798.0' y='582'/>
+        </mxCell>
+        <mxCell edge='1' id='g19' parent='1' source='vlc-player' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#185A94;exitX=0.5;exitY=0.180094787;exitPerimeter=0;entryX=0.5;entryY=0.180094787;entryPerimeter=0;' target='vlc-api'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell id='g20' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#185A94;fontStyle=1;spacing=0;connectable=0;' value='GET /stream?stn=…&amp;ch=…' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='314' x='233.0' y='639'/>
+        </mxCell>
+        <mxCell edge='1' id='g21' parent='1' source='vlc-api' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;dashed=1;dashPattern=5 4;endArrow=open;endSize=6;strokeColor=#185A94;exitX=0.5;exitY=0.398104265;exitPerimeter=0;entryX=0.5;entryY=0.398104265;entryPerimeter=0;' target='vlc-player'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell id='g22' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#185A94;fontStyle=1;spacing=0;connectable=0;' value='302 Location: 스트림 URL' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='314' x='233.0' y='685'/>
+        </mxCell>
+        <mxCell edge='1' id='g23' parent='1' source='vlc-player' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#126753;exitX=0.5;exitY=0.6492891;exitPerimeter=0;entryX=0.5;entryY=0.6492891;entryPerimeter=0;' target='vlc-origin'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell id='g24' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#126753;fontStyle=1;spacing=0;connectable=0;' value='리디렉션을 따라 스트림 직접 요청' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='314' x='558.0' y='738'/>
+        </mxCell>
+        <mxCell edge='1' id='g25' parent='1' source='vlc-origin' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;dashed=1;dashPattern=5 4;endArrow=open;endSize=6;strokeColor=#126753;exitX=0.5;exitY=0.886255924;exitPerimeter=0;entryX=0.5;entryY=0.886255924;entryPerimeter=0;' target='vlc-player'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell id='g26' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#126753;fontStyle=1;spacing=0;connectable=0;' value='재생 목록·조각 또는 연속 오디오' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='314' x='558.0' y='788'/>
+        </mxCell>
+        <mxCell id='g27' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='내보낸 Windows 배치 파일은 VLC의 MP3 HTTP 출력 포트를 8080으로 설정합니다.' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='942' x='88.0' y='848'/>
+        </mxCell>
+        <mxCell id='g28' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='935'/>
+        </mxCell>
+        <mxCell id='g29' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=left;fontStyle=0;' value='코드 근거  ·  scripts/radio.js  /  functions/api/url.js  /  functions/stream.js  /  scripts/writeBatch.js' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='935' x='50' y='943'/>
+        </mxCell>
+        <mxCell id='g30' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=right;fontStyle=0;' value='3 / 9' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='85' x='985' y='943'/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram><diagram id='context' name='C1 · 시스템 컨텍스트'>
+    <mxGraphModel arrows='1' background='#FFFFFF' connect='1' dx='1120' dy='920' fold='1' grid='0' gridSize='10' guides='1' math='0' page='1' pageHeight='920' pageScale='1' pageWidth='1120' shadow='0' tooltips='1'>
+      <root>
+        <mxCell id='0'/>
+        <mxCell id='1' parent='0'/>
+        <mxCell id='item-1' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=14;fontColor=#195C97;align=left;fontStyle=1;' value='C1 · 시스템 컨텍스트' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='1020' x='50' y='20'/>
+        </mxCell>
+        <mxCell id='item-2' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=29;fontColor=#193249;align=left;fontStyle=1;' value='청취자와 radio.bsod.kr' vertex='1'>
+          <mxGeometry as='geometry' height='40' width='1020' x='50' y='43'/>
+        </mxCell>
+        <mxCell id='item-3' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=15;fontColor=#4D6276;align=left;fontStyle=0;' value='청취자는 사이트에서 재생 주소를 받고, 플레이어는 방송 스트림 서버에 직접 연결합니다.' vertex='1'>
+          <mxGeometry as='geometry' height='24' width='1018' x='51' y='87'/>
+        </mxCell>
+        <mxCell id='item-4' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='122'/>
+        </mxCell>
+        <object c4Description='브라우저 또는 VLC로 방송 청취' c4Name='청취자' c4Type='사람' id='listener' label='&lt;div style=&quot;font-size:17px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:3px&quot;&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;font-size:13px;margin-top:9px&quot;&gt;%c4Description%&lt;/div&gt;' placeholders='1'>
+          <mxCell parent='1' style='shape=mxgraph.c4.person2;fontFamily=Arial;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=9;spacingRight=9;fillColor=#083F75;strokeColor=#06315C;fontColor=#FFFFFF;strokeWidth=1.6;metaEdit=1;labelBackgroundColor=none;' vertex='1'>
+            <mxGeometry as='geometry' height='179' width='238' x='441' y='147.0'/>
+          </mxCell>
+        </object>
+        <object c4Description='라디오 채널 목록과 재생 주소 제공' c4Name='radio.bsod.kr' c4Type='소프트웨어 시스템' id='radio' label='&lt;div style=&quot;font-size:17px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:3px&quot;&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;font-size:13px;margin-top:9px&quot;&gt;%c4Description%&lt;/div&gt;' placeholders='1'>
+          <mxCell parent='1' style='rounded=1;arcSize=10;fontFamily=Arial;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=9;spacingRight=9;fillColor=#1061B0;strokeColor=#0D5091;fontColor=#FFFFFF;strokeWidth=1.6;metaEdit=1;labelBackgroundColor=none;' vertex='1'>
+            <mxGeometry as='geometry' height='116' width='328' x='396' y='426.0'/>
+          </mxCell>
+        </object>
+        <object c4Description='방송사 API · 별도 KBS URL 조회 Worker' c4Name='주소 제공 시스템' c4Type='외부 소프트웨어 시스템' id='providers' label='&lt;div style=&quot;font-size:17px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:3px&quot;&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;font-size:13px;margin-top:9px&quot;&gt;%c4Description%&lt;/div&gt;' placeholders='1'>
+          <mxCell parent='1' style='rounded=1;arcSize=10;fontFamily=Arial;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=9;spacingRight=9;fillColor=#655A70;strokeColor=#50455B;fontColor=#FFFFFF;strokeWidth=1.6;metaEdit=1;labelBackgroundColor=none;' vertex='1'>
+            <mxGeometry as='geometry' height='121' width='332' x='117' y='716.0'/>
+          </mxCell>
+        </object>
+        <object c4Description='재생 목록과 미디어 데이터 제공' c4Name='방송 스트림 서버' c4Type='외부 소프트웨어 시스템' id='streams' label='&lt;div style=&quot;font-size:17px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:3px&quot;&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;font-size:13px;margin-top:9px&quot;&gt;%c4Description%&lt;/div&gt;' placeholders='1'>
+          <mxCell parent='1' style='rounded=1;arcSize=10;fontFamily=Arial;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=9;spacingRight=9;fillColor=#655A70;strokeColor=#50455B;fontColor=#FFFFFF;strokeWidth=1.6;metaEdit=1;labelBackgroundColor=none;' vertex='1'>
+            <mxGeometry as='geometry' height='121' width='328' x='675' y='716.0'/>
+          </mxCell>
+        </object>
+        <mxCell edge='1' id='item-5' parent='1' source='listener' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=12;strokeColor=#245CA6;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='radio'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='item-6' parent='1' source='radio' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=12;strokeColor=#245CA6;strokeWidth=2;endArrow=block;endFill=1;exitX=0.25;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='providers'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='478' y='623.0'/>
+              <mxPoint x='283' y='623.0'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='item-7' parent='1' source='listener' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=12;strokeColor=#0B6A53;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.7;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='streams'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='839' y='272.3'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id='item-8' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;fontSize=13;fontColor=#245CA6;align=left;fontStyle=1;' value='채널 선택 · 재생 주소 요청' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='262' x='577' y='362.0'/>
+        </mxCell>
+        <mxCell id='item-9' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;fontSize=13;fontColor=#245CA6;align=center;fontStyle=1;' value='동적 재생 주소 조회' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='170' x='294' y='594.0'/>
+        </mxCell>
+        <mxCell id='item-10' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;fontSize=13;fontColor=#0B6A53;align=left;fontStyle=1;' value='플레이어가 스트림을 직접 요청' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='204' x='851' y='570.0'/>
+        </mxCell>
+        <mxCell id='item-11' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='875'/>
+        </mxCell>
+        <mxCell id='item-12' parent='1' style='fillColor=#245CA6;strokeColor=none;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='2' width='25' x='56' y='891'/>
+        </mxCell>
+        <mxCell id='item-13' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;align=left;fontStyle=0;fontSize=12;fontColor=#4D6276;' value='주소 조회' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='75' x='87' y='883'/>
+        </mxCell>
+        <mxCell id='item-14' parent='1' style='fillColor=#0B6A53;strokeColor=none;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='3' width='25' x='168' y='891'/>
+        </mxCell>
+        <mxCell id='item-15' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;align=left;fontStyle=0;fontSize=12;fontColor=#4D6276;' value='미디어 전송' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='104' x='199' y='883'/>
+        </mxCell>
+        <mxCell id='item-16' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;align=left;fontStyle=0;fontSize=12;fontColor=#4D6276;' value='범위  ·  radio.bsod.kr, 청취자, 외부 시스템' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='645' x='320' y='883'/>
+        </mxCell>
+        <mxCell id='item-17' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=right;fontStyle=0;' value='4 / 9' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='85' x='985' y='883'/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram><diagram id='container' name='C2 · 컨테이너'>
+    <mxGraphModel arrows='1' background='#FFFFFF' connect='1' dx='1120' dy='940' fold='1' grid='0' gridSize='10' guides='1' math='0' page='1' pageHeight='940' pageScale='1' pageWidth='1120' shadow='0' tooltips='1'>
+      <root>
+        <mxCell id='0'/>
+        <mxCell id='1' parent='0'/>
+        <mxCell id='item-1' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=14;fontColor=#195C97;align=left;fontStyle=1;' value='C2 · 컨테이너' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='1020' x='50' y='20'/>
+        </mxCell>
+        <mxCell id='item-2' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=29;fontColor=#193249;align=left;fontStyle=1;' value='주소 조회와 재생의 역할 분담' vertex='1'>
+          <mxGeometry as='geometry' height='40' width='1020' x='50' y='43'/>
+        </mxCell>
+        <mxCell id='item-3' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=15;fontColor=#4D6276;align=left;fontStyle=0;' value='웹 플레이어, 주소 조회 API, 주소 캐시가 radio.bsod.kr의 기능을 구성합니다.' vertex='1'>
+          <mxGeometry as='geometry' height='24' width='1018' x='51' y='87'/>
+        </mxCell>
+        <mxCell id='item-4' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='122'/>
+        </mxCell>
+        <mxCell id='item-5' parent='1' style='rounded=1;arcSize=12;absoluteArcSize=1;dashed=1;dashPattern=8 4;connectable=0;fillColor=#F4F9FF;strokeColor=#557CA7;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='492' width='880' x='120' y='147.0'/>
+        </mxCell>
+        <mxCell id='item-6' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;fontSize=14;fontColor=#245CA6;align=left;fontStyle=1;' value='radio.bsod.kr  ·  소프트웨어 시스템 경계' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='846' x='137' y='156.0'/>
+        </mxCell>
+        <object c4Description='채널 선택과 스트림 재생' c4Name='웹 플레이어' c4Type='컨테이너 · 브라우저 JavaScript' id='web-ui' label='&lt;div style=&quot;font-size:17px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:3px&quot;&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;font-size:13px;margin-top:9px&quot;&gt;%c4Description%&lt;/div&gt;' placeholders='1'>
+          <mxCell parent='1' style='shape=mxgraph.c4.webBrowserContainer2;boundedLbl=1;strokeColor2=#104E6C;fontFamily=Arial;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=9;spacingRight=9;fillColor=#15688F;strokeColor=#104E6C;fontColor=#FFFFFF;strokeWidth=1.6;metaEdit=1;labelBackgroundColor=none;' vertex='1'>
+            <mxGeometry as='geometry' height='136' width='280' x='420' y='204.0'/>
+          </mxCell>
+        </object>
+        <object c4Description='/api/url → JSON&lt;br&gt;/stream → 302 리디렉션' c4Name='스트림 주소 조회 API' c4Type='컨테이너 · Pages Functions' id='resolver' label='&lt;div style=&quot;font-size:17px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:3px&quot;&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;font-size:13px;margin-top:9px&quot;&gt;%c4Description%&lt;/div&gt;' placeholders='1'>
+          <mxCell parent='1' style='rounded=1;arcSize=10;fontFamily=Arial;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=9;spacingRight=9;fillColor=#15688F;strokeColor=#104E6C;fontColor=#FFFFFF;strokeWidth=1.6;metaEdit=1;labelBackgroundColor=none;' vertex='1'>
+            <mxGeometry as='geometry' height='119' width='290' x='415' y='448.0'/>
+          </mxCell>
+        </object>
+        <object c4Description='URL 문자열 저장' c4Name='주소 캐시' c4Type='데이터 저장소 · Workers KV' id='cache' label='&lt;div style=&quot;font-size:17px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:3px&quot;&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;font-size:13px;margin-top:9px&quot;&gt;%c4Description%&lt;/div&gt;' placeholders='1'>
+          <mxCell parent='1' style='shape=cylinder3;size=15;boundedLbl=1;fontFamily=Arial;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=9;spacingRight=9;fillColor=#15688F;strokeColor=#104E6C;fontColor=#FFFFFF;strokeWidth=1.6;metaEdit=1;labelBackgroundColor=none;' vertex='1'>
+            <mxGeometry as='geometry' height='115' width='182' x='785' y='450.0'/>
+          </mxCell>
+        </object>
+        <object c4Description='방송사 API · 별도 KBS URL 조회 Worker' c4Name='주소 제공 시스템' c4Type='외부 소프트웨어 시스템' id='providers' label='&lt;div style=&quot;font-size:17px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:3px&quot;&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;font-size:13px;margin-top:9px&quot;&gt;%c4Description%&lt;/div&gt;' placeholders='1'>
+          <mxCell parent='1' style='rounded=1;arcSize=10;fontFamily=Arial;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=9;spacingRight=9;fillColor=#655A70;strokeColor=#50455B;fontColor=#FFFFFF;strokeWidth=1.6;metaEdit=1;labelBackgroundColor=none;' vertex='1'>
+            <mxGeometry as='geometry' height='110' width='310' x='145' y='753.0'/>
+          </mxCell>
+        </object>
+        <object c4Description='HLS 재생 목록과 미디어 데이터 제공' c4Name='방송 스트림 서버' c4Type='외부 소프트웨어 시스템' id='streams' label='&lt;div style=&quot;font-size:17px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:3px&quot;&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;font-size:13px;margin-top:9px&quot;&gt;%c4Description%&lt;/div&gt;' placeholders='1'>
+          <mxCell parent='1' style='rounded=1;arcSize=10;fontFamily=Arial;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacingLeft=9;spacingRight=9;fillColor=#655A70;strokeColor=#50455B;fontColor=#FFFFFF;strokeWidth=1.6;metaEdit=1;labelBackgroundColor=none;' vertex='1'>
+            <mxGeometry as='geometry' height='110' width='305' x='679' y='753.0'/>
+          </mxCell>
+        </object>
+        <mxCell edge='1' id='item-7' parent='1' source='web-ui' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=12;strokeColor=#245CA6;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='resolver'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='item-8' parent='1' source='resolver' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=12;strokeColor=#245CA6;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;' target='cache'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='item-9' parent='1' source='resolver' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=12;strokeColor=#245CA6;strokeWidth=2;endArrow=block;endFill=1;exitX=0.3;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='providers'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='502' y='687.0'/>
+              <mxPoint x='300' y='687.0'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='item-10' parent='1' source='web-ui' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=12;strokeColor=#0B6A53;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.56;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='streams'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='1035' y='280.16'/>
+              <mxPoint x='1035' y='688.0'/>
+              <mxPoint x='831.5' y='688.0'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id='item-11' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;fontSize=13;fontColor=#245CA6;align=left;fontStyle=1;' value='HTTPS GET /api/url · JSON' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='275' x='577' y='371.0'/>
+        </mxCell>
+        <mxCell id='item-12' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;fontSize=13;fontColor=#245CA6;align=center;fontStyle=1;' value='KV 바인딩' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='77' x='706' y='477.0'/>
+        </mxCell>
+        <mxCell id='item-13' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;fontSize=13;fontColor=#245CA6;align=center;fontStyle=1;' value='HTTPS · 동적 주소 조회' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='187' x='307' y='657.0'/>
+        </mxCell>
+        <mxCell id='item-14' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;fontSize=13;fontColor=#0B6A53;align=center;fontStyle=1;' value='스트림 직접 요청' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='153' x='856' y='660.0'/>
+        </mxCell>
+        <mxCell id='item-15' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='895'/>
+        </mxCell>
+        <mxCell id='item-16' parent='1' style='fillColor=#245CA6;strokeColor=none;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='2' width='25' x='56' y='911'/>
+        </mxCell>
+        <mxCell id='item-17' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;align=left;fontStyle=0;fontSize=12;fontColor=#4D6276;' value='주소 조회' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='75' x='87' y='903'/>
+        </mxCell>
+        <mxCell id='item-18' parent='1' style='fillColor=#0B6A53;strokeColor=none;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='3' width='25' x='168' y='911'/>
+        </mxCell>
+        <mxCell id='item-19' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;align=left;fontStyle=0;fontSize=12;fontColor=#4D6276;' value='미디어 전송' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='104' x='199' y='903'/>
+        </mxCell>
+        <mxCell id='item-20' parent='1' style='text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;spacing=0;verticalAlign=middle;align=left;fontStyle=0;fontSize=12;fontColor=#4D6276;' value='구현 근거  ·  scripts/radio.js  /  functions/api/url.js  /  getUrlCached.js' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='645' x='320' y='903'/>
+        </mxCell>
+        <mxCell id='item-21' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=right;fontStyle=0;' value='5 / 9' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='85' x='985' y='903'/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram><diagram id='component' name='C3 · 컴포넌트'>
+    <mxGraphModel arrows='1' background='#FFFFFF' connect='1' dx='1120' dy='850' fold='1' grid='0' gridSize='10' guides='1' math='0' page='1' pageHeight='850' pageScale='1' pageWidth='1120' shadow='0' tooltips='1'>
+      <root>
+        <mxCell id='0'/>
+        <mxCell id='1' parent='0'/>
+        <mxCell id='g1' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=14;fontColor=#195C97;align=left;fontStyle=1;' value='C3 · 컴포넌트' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='1020' x='50' y='20'/>
+        </mxCell>
+        <mxCell id='g2' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=29;fontColor=#193249;align=left;fontStyle=1;' value='Pages Functions 내부 구성' vertex='1'>
+          <mxGeometry as='geometry' height='40' width='1020' x='50' y='43'/>
+        </mxCell>
+        <mxCell id='g3' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=15;fontColor=#4D6276;align=left;fontStyle=0;' value='두 HTTP 진입점은 주소 조회와 캐시를 공유하고, 방송사별 템플릿을 사용합니다.' vertex='1'>
+          <mxGeometry as='geometry' height='24' width='1018' x='51' y='87'/>
+        </mxCell>
+        <mxCell id='g4' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='122'/>
+        </mxCell>
+        <mxCell id='g5' parent='1' style='rounded=0;dashed=1;dashPattern=7 4;fillColor=#F5F8FC;strokeColor=#A6BBCD;strokeWidth=1.25;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='541' width='714' x='100.0' y='228'/>
+        </mxCell>
+        <mxCell id='g6' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=14;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='Cloudflare Pages Functions' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='242' x='347.0' y='237'/>
+        </mxCell>
+        <mxCell id='browser' parent='1' style='rounded=1;arcSize=18;fillColor=#F1F4F8;strokeColor=#BDCBD8;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='64' width='206' x='180.0' y='140'/>
+        </mxCell>
+        <mxCell id='g7' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='브라우저' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='190' x='188.0' y='148'/>
+        </mxCell>
+        <mxCell id='g8' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='웹 플레이어' vertex='1'>
+          <mxGeometry as='geometry' height='27' width='190' x='188.0' y='172'/>
+        </mxCell>
+        <mxCell id='vlc' parent='1' style='rounded=1;arcSize=18;fillColor=#F1F4F8;strokeColor=#BDCBD8;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='64' width='206' x='540.0' y='140'/>
+        </mxCell>
+        <mxCell id='g9' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='VLC' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='190' x='548.0' y='148'/>
+        </mxCell>
+        <mxCell id='g10' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='외부 재생기' vertex='1'>
+          <mxGeometry as='geometry' height='27' width='190' x='548.0' y='172'/>
+        </mxCell>
+        <mxCell id='json' parent='1' style='rounded=1;arcSize=18;fillColor=#E6F2FD;strokeColor=#A5C7E6;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='79' width='275' x='145.0' y='290'/>
+        </mxCell>
+        <mxCell id='g11' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='주소 조회 HTTP 처리기' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='259' x='153.0' y='298'/>
+        </mxCell>
+        <mxCell id='g12' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='functions/api/url.js  ·  JSON 또는 400' vertex='1'>
+          <mxGeometry as='geometry' height='42' width='259' x='153.0' y='322'/>
+        </mxCell>
+        <mxCell id='redirect' parent='1' style='rounded=1;arcSize=18;fillColor=#E6F2FD;strokeColor=#A5C7E6;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='79' width='275' x='505.0' y='290'/>
+        </mxCell>
+        <mxCell id='g13' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='리디렉션 HTTP 처리기' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='259' x='513.0' y='298'/>
+        </mxCell>
+        <mxCell id='g14' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='functions/stream.js  ·  302 또는 400' vertex='1'>
+          <mxGeometry as='geometry' height='42' width='259' x='513.0' y='322'/>
+        </mxCell>
+        <mxCell id='cache' parent='1' style='rounded=1;arcSize=18;fillColor=#E6F2FD;strokeColor=#A5C7E6;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='79' width='290' x='318.0' y='438'/>
+        </mxCell>
+        <mxCell id='g15' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='캐시를 거치는 주소 조회' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='274' x='326.0' y='446'/>
+        </mxCell>
+        <mxCell id='g16' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='getUrlCached.js  ·  KV 조회와 저장 예약' vertex='1'>
+          <mxGeometry as='geometry' height='42' width='274' x='326.0' y='470'/>
+        </mxCell>
+        <mxCell id='resolve' parent='1' style='rounded=1;arcSize=18;fillColor=#E6F2FD;strokeColor=#A5C7E6;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='73' width='290' x='318.0' y='555'/>
+        </mxCell>
+        <mxCell id='g17' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='방송국·채널 매칭' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='274' x='326.0' y='563'/>
+        </mxCell>
+        <mxCell id='g18' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='getUrl.js  ·  입력 조건으로 템플릿 선택' vertex='1'>
+          <mxGeometry as='geometry' height='36' width='274' x='326.0' y='587'/>
+        </mxCell>
+        <mxCell id='templates' parent='1' style='rounded=1;arcSize=18;fillColor=#E6F2FD;strokeColor=#A5C7E6;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='73' width='290' x='318.0' y='671'/>
+        </mxCell>
+        <mxCell id='g19' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='방송사별 스트림 템플릿' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='274' x='326.0' y='679'/>
+        </mxCell>
+        <mxCell id='g20' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='template/*.js  ·  고정 URL 또는 동적 조회 함수' vertex='1'>
+          <mxGeometry as='geometry' height='36' width='274' x='326.0' y='703'/>
+        </mxCell>
+        <mxCell id='kv' parent='1' style='shape=cylinder3;size=13;boundedLbl=1;fillColor=#F1F4F8;strokeColor=#BDCBD8;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='88' width='212' x='850.0' y='433'/>
+        </mxCell>
+        <mxCell id='g21' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='Workers KV' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='196' x='858.0' y='455'/>
+        </mxCell>
+        <mxCell id='g22' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='RADIO_CACHE  ·  URL 저장' vertex='1'>
+          <mxGeometry as='geometry' height='45' width='196' x='858.0' y='471'/>
+        </mxCell>
+        <mxCell id='provider' parent='1' style='rounded=1;arcSize=18;fillColor=#F1F4F8;strokeColor=#BDCBD8;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='84' width='212' x='850.0' y='665'/>
+        </mxCell>
+        <mxCell id='g23' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='외부 주소 제공 시스템' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='196' x='858.0' y='673'/>
+        </mxCell>
+        <mxCell id='g24' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='별도 KBS Worker · 방송사 API' vertex='1'>
+          <mxGeometry as='geometry' height='47' width='196' x='858.0' y='697'/>
+        </mxCell>
+        <mxCell edge='1' id='g25' parent='1' source='browser' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.501818182;entryY=0;entryPerimeter=0;' target='json'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g26' parent='1' source='vlc' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.501818182;entryY=0;entryPerimeter=0;' target='redirect'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g27' parent='1' source='json' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.501818182;exitY=1;exitPerimeter=0;entryX=0.244827586;entryY=0;entryPerimeter=0;' target='cache'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='283.0' y='404'/>
+              <mxPoint x='389.0' y='404'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g28' parent='1' source='redirect' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.501818182;exitY=1;exitPerimeter=0;entryX=0.755172414;entryY=0;entryPerimeter=0;' target='cache'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='643.0' y='404'/>
+              <mxPoint x='537.0' y='404'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g29' parent='1' source='cache' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='resolve'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g30' parent='1' source='resolve' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='templates'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g31' parent='1' source='cache' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=1;exitY=0.493670886;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;' target='kv'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g32' parent='1' source='templates' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=1;exitY=0.493150685;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;' target='provider'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell id='g33' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='GET /api/url' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='110' x='228.0' y='249'/>
+        </mxCell>
+        <mxCell id='g34' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='GET /stream' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='110' x='588.0' y='249'/>
+        </mxCell>
+        <mxCell id='g35' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='RADIO_CACHE 읽기·쓰기' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='168' x='643.0' y='466'/>
+        </mxCell>
+        <mxCell id='g36' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='동적 주소 조회 · HTTPS' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='167' x='643.5' y='696'/>
+        </mxCell>
+        <mxCell id='g37' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='805'/>
+        </mxCell>
+        <mxCell id='g38' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=left;fontStyle=0;' value='코드 근거  ·  functions/api/url.js  /  functions/stream.js  /  functions/api/method  /  functions/api/template' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='935' x='50' y='813'/>
+        </mxCell>
+        <mxCell id='g39' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=right;fontStyle=0;' value='6 / 9' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='85' x='985' y='813'/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram><diagram id='code' name='C4 · 코드'>
+    <mxGraphModel arrows='1' background='#FFFFFF' connect='1' dx='1120' dy='840' fold='1' grid='0' gridSize='10' guides='1' math='0' page='1' pageHeight='840' pageScale='1' pageWidth='1120' shadow='0' tooltips='1'>
+      <root>
+        <mxCell id='0'/>
+        <mxCell id='1' parent='0'/>
+        <mxCell id='g1' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=14;fontColor=#195C97;align=left;fontStyle=1;' value='C4 · 코드' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='1020' x='50' y='20'/>
+        </mxCell>
+        <mxCell id='g2' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=29;fontColor=#193249;align=left;fontStyle=1;' value='캐시를 거치는 URL 조회 함수' vertex='1'>
+          <mxGeometry as='geometry' height='40' width='1020' x='50' y='43'/>
+        </mxCell>
+        <mxCell id='g3' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=15;fontColor=#4D6276;align=left;fontStyle=0;' value='getUrlCached.js의 함수 호출과 데이터 흐름을 확대해 보여 줍니다.' vertex='1'>
+          <mxGeometry as='geometry' height='24' width='1018' x='51' y='87'/>
+        </mxCell>
+        <mxCell id='g4' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='122'/>
+        </mxCell>
+        <mxCell id='g5' parent='1' style='rounded=0;dashed=1;dashPattern=7 4;fillColor=#F5F8FC;strokeColor=#A6BBCD;strokeWidth=1.25;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='386' width='920' x='100.0' y='246'/>
+        </mxCell>
+        <mxCell id='g6' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=14;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='주소 조회 컴포넌트  ·  getUrlCached.js' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='890' x='115.0' y='255'/>
+        </mxCell>
+        <mxCell id='routes' parent='1' style='rounded=1;arcSize=18;fillColor=#F1F4F8;strokeColor=#BDCBD8;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='66' width='324' x='398.0' y='140'/>
+        </mxCell>
+        <mxCell id='g7' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='공유 호출부' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='308' x='406.0' y='148'/>
+        </mxCell>
+        <mxCell id='g8' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='/api/url과 /stream의 onRequest(context)' vertex='1'>
+          <mxGeometry as='geometry' height='29' width='308' x='406.0' y='172'/>
+        </mxCell>
+        <mxCell id='main' parent='1' style='rounded=1;arcSize=18;fillColor=#E6F2FD;strokeColor=#A5C7E6;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='106' width='448' x='336.0' y='300'/>
+        </mxCell>
+        <mxCell id='g9' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='getUrlCached(params, context)' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='432' x='344.0' y='308'/>
+        </mxCell>
+        <mxCell id='g10' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='캐시 미설정·미스 시 getUrl 호출, 적중 시 URL 반환&#xa;조회한 URL이 있으면 waitUntil로 KV 저장 예약' vertex='1'>
+          <mxGeometry as='geometry' height='69' width='432' x='344.0' y='332'/>
+        </mxCell>
+        <mxCell id='key' parent='1' style='rounded=1;arcSize=18;fillColor=#E6F2FD;strokeColor=#A5C7E6;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='89' width='269' x='133.0' y='495'/>
+        </mxCell>
+        <mxCell id='g11' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='buildCacheKey(params)' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='253' x='141.0' y='503'/>
+        </mxCell>
+        <mxCell id='g12' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='stream:{station}:{channel}:{city}:{bora}' vertex='1'>
+          <mxGeometry as='geometry' height='52' width='253' x='141.0' y='527'/>
+        </mxCell>
+        <mxCell id='special' parent='1' style='rounded=1;arcSize=18;fillColor=#E6F2FD;strokeColor=#A5C7E6;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='89' width='280' x='417.0' y='495'/>
+        </mxCell>
+        <mxCell id='g13' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='isSpecialExpiryTarget(params)' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='264' x='425.0' y='503'/>
+        </mxCell>
+        <mxCell id='g14' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='부산MBC 표준FM·FM4U 여부 확인' vertex='1'>
+          <mxGeometry as='geometry' height='52' width='264' x='425.0' y='527'/>
+        </mxCell>
+        <mxCell id='expiry' parent='1' style='rounded=1;arcSize=18;fillColor=#E6F2FD;strokeColor=#A5C7E6;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='89' width='275' x='711.0' y='495'/>
+        </mxCell>
+        <mxCell id='g15' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='getSecondsUntilNextKstMidnightOne()' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='259' x='719.0' y='503'/>
+        </mxCell>
+        <mxCell id='g16' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='한국 시간 기준 다음 날 00:01까지 남은 초' vertex='1'>
+          <mxGeometry as='geometry' height='52' width='259' x='719.0' y='527'/>
+        </mxCell>
+        <mxCell id='get-url' parent='1' style='rounded=1;arcSize=18;fillColor=#F1F4F8;strokeColor=#BDCBD8;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='76' width='281' x='138.0' y='680'/>
+        </mxCell>
+        <mxCell id='g17' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='getUrl(params)' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='265' x='146.0' y='688'/>
+        </mxCell>
+        <mxCell id='g18' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='캐시 미스·미설정 시 실제 주소 조회' vertex='1'>
+          <mxGeometry as='geometry' height='39' width='265' x='146.0' y='712'/>
+        </mxCell>
+        <mxCell id='store' parent='1' style='rounded=1;arcSize=18;fillColor=#F1F4F8;strokeColor=#BDCBD8;strokeWidth=1.25;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='76' width='286' x='714.0' y='680'/>
+        </mxCell>
+        <mxCell id='g19' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=16;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='env.RADIO_CACHE' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='270' x='722.0' y='688'/>
+        </mxCell>
+        <mxCell id='g20' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='get(cacheKey) · put(cacheKey, location, { expirationTtl })' vertex='1'>
+          <mxGeometry as='geometry' height='39' width='270' x='722.0' y='712'/>
+        </mxCell>
+        <mxCell edge='1' id='g21' parent='1' source='routes' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='main'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g22' parent='1' source='main' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.180803571;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='key'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='417.0' y='448'/>
+              <mxPoint x='267.5' y='448'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g23' parent='1' source='main' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='special'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='560.0' y='460'/>
+              <mxPoint x='557.0' y='460'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g24' parent='1' source='main' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.823660714;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='expiry'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='705.0' y='448'/>
+              <mxPoint x='848.5' y='448'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g25' parent='1' source='main' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;dashed=1;dashPattern=5 4;endArrow=open;endSize=6;strokeColor=#647C95;exitX=0;exitY=0.452830189;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;' target='get-url'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='79.0' y='348'/>
+              <mxPoint x='79.0' y='718'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g26' parent='1' source='main' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;dashed=1;dashPattern=5 4;endArrow=open;endSize=6;strokeColor=#647C95;exitX=1;exitY=0.452830189;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;' target='store'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='1041.0' y='348'/>
+              <mxPoint x='1041.0' y='718'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id='g27' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='params · context' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='127' x='496.5' y='220'/>
+        </mxCell>
+        <mxCell id='g28' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='KV 바인딩이 있을 때' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='137' x='261.5' y='437'/>
+        </mxCell>
+        <mxCell id='g29' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=1;arcSize=90;strokeColor=#83B0D6;fillColor=#FFFFFF;fontColor=#185A94;fontSize=12;spacing=2;connectable=0;' value='부산MBC 대상일 때' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='132' x='721.0' y='437'/>
+        </mxCell>
+        <mxCell id='g30' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#185A94;fontStyle=1;spacing=0;connectable=0;' value='일반 만료  43,140초  ·  부산MBC 두 채널은 KST 다음 날 00:01' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='680' x='220.0' y='597'/>
+        </mxCell>
+        <mxCell id='g31' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='795'/>
+        </mxCell>
+        <mxCell id='g32' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=left;fontStyle=0;' value='코드 근거  ·  getUrlCached.js:3–72  /  getUrl.js:17–53' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='935' x='50' y='803'/>
+        </mxCell>
+        <mxCell id='g33' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=right;fontStyle=0;' value='7 / 9' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='85' x='985' y='803'/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram><diagram id='bpmn-playback' name='BPMN · 웹 재생'>
+    <mxGraphModel arrows='1' background='#FFFFFF' connect='1' dx='1120' dy='1010' fold='1' grid='0' gridSize='10' guides='1' math='0' page='1' pageHeight='1010' pageScale='1' pageWidth='1120' shadow='0' tooltips='1'>
+      <root>
+        <mxCell id='0'/>
+        <mxCell id='1' parent='0'/>
+        <mxCell id='g1' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=14;fontColor=#195C97;align=left;fontStyle=1;' value='BPMN · 웹 재생' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='1020' x='50' y='20'/>
+        </mxCell>
+        <mxCell id='g2' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=29;fontColor=#193249;align=left;fontStyle=1;' value='브라우저에서 채널 재생 요청' vertex='1'>
+          <mxGeometry as='geometry' height='40' width='1020' x='50' y='43'/>
+        </mxCell>
+        <mxCell id='g3' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=15;fontColor=#4D6276;align=left;fontStyle=0;' value='브라우저 내부 순서와 외부 시스템에 주고받는 메시지를 표시합니다.' vertex='1'>
+          <mxGeometry as='geometry' height='24' width='1018' x='51' y='87'/>
+        </mxCell>
+        <mxCell id='g4' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='122'/>
+        </mxCell>
+        <mxCell id='g5' parent='1' style='rounded=0;fillColor=#F5F8FC;strokeColor=#A6BBCD;strokeWidth=1.25;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='786' width='749' x='68.0' y='140'/>
+        </mxCell>
+        <mxCell id='g6' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=14;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='풀  ·  브라우저 웹 플레이어' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='719' x='83.0' y='149'/>
+        </mxCell>
+        <mxCell id='api-peer' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=0;strokeColor=#788DA1;strokeWidth=1.4;fillColor=#ECF2F8;fontColor=#172E45;fontSize=14;fontStyle=1;' value='Cloudflare Pages Functions&#xa;주소 조회 API' vertex='1'>
+          <mxGeometry as='geometry' height='103' width='195' x='865.0' y='229'/>
+        </mxCell>
+        <mxCell id='origin-peer' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;rounded=0;strokeColor=#788DA1;strokeWidth=1.4;fillColor=#ECF2F8;fontColor=#172E45;fontSize=14;fontStyle=1;' value='방송 스트림 서버' vertex='1'>
+          <mxGeometry as='geometry' height='84' width='195' x='865.0' y='676'/>
+        </mxCell>
+        <mxCell id='start' parent='1' style='shape=mxgraph.bpmn.event;outline=standard;symbol=none;outlineConnect=0;aspect=fixed;fillColor=#FFFFFF;strokeColor=#172E45;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='32' width='32' x='401.0' y='172'/>
+        </mxCell>
+        <mxCell id='send' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=send;spacingLeft=18;spacingRight=8;fontSize=14;fontColor=#172E45;fillColor=#FFFFFF;strokeColor=#68819A;strokeWidth=1.35;' value='주소 조회 요청 전송' vertex='1'>
+          <mxGeometry as='geometry' height='58' width='214' x='310.0' y='230'/>
+        </mxCell>
+        <mxCell id='receive' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=receive;spacingLeft=18;spacingRight=8;fontSize=14;fontColor=#172E45;fillColor=#FFFFFF;strokeColor=#68819A;strokeWidth=1.35;' value='주소 조회 응답 수신' vertex='1'>
+          <mxGeometry as='geometry' height='58' width='214' x='310.0' y='324'/>
+        </mxCell>
+        <mxCell id='valid' parent='1' style='shape=mxgraph.bpmn.gateway2;outline=none;symbol=none;gwType=exclusive;perimeter=rhombusPerimeter;fillColor=#FFF7E5;strokeColor=#8A692B;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='44' width='44' x='395.0' y='421'/>
+        </mxCell>
+        <mxCell id='error' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=abstract;spacingLeft=18;spacingRight=8;fontSize=14;fontColor=#172E45;fillColor=#FFFFFF;strokeColor=#68819A;strokeWidth=1.35;' value='이용 불가 안내 표시' vertex='1'>
+          <mxGeometry as='geometry' height='54' width='164' x='104.0' y='416'/>
+        </mxCell>
+        <mxCell id='error-end' parent='1' style='shape=mxgraph.bpmn.event;outline=end;symbol=none;outlineConnect=0;aspect=fixed;fillColor=#FFFFFF;strokeColor=#172E45;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='31' width='31' x='170.5' y='481.5'/>
+        </mxCell>
+        <mxCell id='mixed' parent='1' style='shape=mxgraph.bpmn.gateway2;outline=none;symbol=none;gwType=exclusive;perimeter=rhombusPerimeter;fillColor=#FFF7E5;strokeColor=#8A692B;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='44' width='44' x='395.0' y='539'/>
+        </mxCell>
+        <mxCell id='new-tab' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=abstract;spacingLeft=18;spacingRight=8;fontSize=14;fontColor=#172E45;fillColor=#FFFFFF;strokeColor=#68819A;strokeWidth=1.35;' value='새 탭 열기 안내' vertex='1'>
+          <mxGeometry as='geometry' height='54' width='164' x='104.0' y='534'/>
+        </mxCell>
+        <mxCell id='tab-end' parent='1' style='shape=mxgraph.bpmn.event;outline=end;symbol=none;outlineConnect=0;aspect=fixed;fillColor=#FFFFFF;strokeColor=#172E45;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='31' width='31' x='170.5' y='615.5'/>
+        </mxCell>
+        <mxCell id='play' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=service;spacingLeft=18;spacingRight=8;fontSize=14;fontColor=#172E45;fillColor=#FFFFFF;strokeColor=#68819A;strokeWidth=1.35;' value='원본 스트림 연결 및 재생 시도' vertex='1'>
+          <mxGeometry as='geometry' height='66' width='244' x='295.0' y='679'/>
+        </mxCell>
+        <mxCell id='fatal' parent='play' style='shape=mxgraph.bpmn.event;outline=boundInt;symbol=error;outlineConnect=0;aspect=fixed;fillColor=#FFFFFF;strokeColor=#172E45;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='30' width='30' x='207' y='51'/>
+        </mxCell>
+        <mxCell id='hls-error' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=abstract;spacingLeft=18;spacingRight=8;fontSize=14;fontColor=#172E45;fillColor=#FFFFFF;strokeColor=#68819A;strokeWidth=1.35;' value='이용 불가 안내 표시' vertex='1'>
+          <mxGeometry as='geometry' height='56' width='185' x='582.0' y='802'/>
+        </mxCell>
+        <mxCell id='hls-end' parent='1' style='shape=mxgraph.bpmn.event;outline=end;symbol=none;outlineConnect=0;aspect=fixed;fillColor=#FFFFFF;strokeColor=#172E45;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='31' width='31' x='659.0' y='870.5'/>
+        </mxCell>
+        <mxCell id='play-end' parent='1' style='shape=mxgraph.bpmn.event;outline=end;symbol=none;outlineConnect=0;aspect=fixed;fillColor=#FFFFFF;strokeColor=#172E45;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='33' width='33' x='400.5' y='838.5'/>
+        </mxCell>
+        <mxCell edge='1' id='g7' parent='1' source='start' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='send'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g8' parent='1' source='send' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='receive'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g9' parent='1' source='receive' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='valid'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g10' parent='1' source='valid' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='mixed'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g11' parent='1' source='valid' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;' target='error'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g12' parent='1' source='error' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='error-end'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g13' parent='1' source='mixed' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;' target='new-tab'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g14' parent='1' source='new-tab' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='tab-end'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g15' parent='1' source='mixed' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='play'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g16' parent='1' source='play' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='play-end'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g17' parent='1' source='fatal' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='hls-error'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='674.5' y='745'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g18' parent='1' source='hls-error' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='hls-end'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g19' parent='1' source='send' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;dashed=1;dashPattern=6 4;startArrow=oval;startFill=0;startSize=6;endArrow=block;endFill=0;endSize=7;strokeColor=#637CA5;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.291262136;entryPerimeter=0;' target='api-peer'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g20' parent='1' source='api-peer' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;dashed=1;dashPattern=6 4;startArrow=oval;startFill=0;startSize=6;endArrow=block;endFill=0;endSize=7;strokeColor=#637CA5;exitX=0;exitY=0.796116505;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;' target='receive'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='769.0' y='311'/>
+              <mxPoint x='769.0' y='353'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g21' parent='1' source='play' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;dashed=1;dashPattern=6 4;startArrow=oval;startFill=0;startSize=6;endArrow=block;endFill=0;endSize=7;strokeColor=#637CA5;exitX=1;exitY=0.393939394;exitPerimeter=0;entryX=0;entryY=0.345238095;entryPerimeter=0;' target='origin-peer'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell id='g22' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=0;spacing=0;connectable=0;' value='채널 선택' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='135' x='440.0' y='176'/>
+        </mxCell>
+        <mxCell id='g23' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#185A94;fontStyle=1;spacing=0;connectable=0;' value='GET /api/url' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='205' x='565.0' y='233'/>
+        </mxCell>
+        <mxCell id='g24' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#185A94;fontStyle=1;spacing=0;connectable=0;' value='JSON 응답 / 오류' vertex='1'>
+          <mxGeometry as='geometry' height='21' width='184' x='556.0' y='326'/>
+        </mxCell>
+        <mxCell id='g25' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='응답이 성공했고 URL 문자열이 있는가?' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='292' x='453.0' y='430'/>
+        </mxCell>
+        <mxCell id='g26' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='아니요' vertex='1'>
+          <mxGeometry as='geometry' height='21' width='85' x='293.0' y='413'/>
+        </mxCell>
+        <mxCell id='g27' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='예' vertex='1'>
+          <mxGeometry as='geometry' height='19' width='45' x='432.0' y='485'/>
+        </mxCell>
+        <mxCell id='g28' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='HTTPS 화면에서 HTTP 스트림인가?' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='293' x='453.0' y='549'/>
+        </mxCell>
+        <mxCell id='g29' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='예' vertex='1'>
+          <mxGeometry as='geometry' height='21' width='45' x='307.0' y='531'/>
+        </mxCell>
+        <mxCell id='g30' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='아니요' vertex='1'>
+          <mxGeometry as='geometry' height='19' width='66' x='432.0' y='612'/>
+        </mxCell>
+        <mxCell id='g31' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#185A94;fontStyle=1;spacing=0;connectable=0;' value='재생 목록·음원 요청' vertex='1'>
+          <mxGeometry as='geometry' height='21' width='243' x='565.0' y='679'/>
+        </mxCell>
+        <mxCell id='g32' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='치명적 HLS 오류' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='114' x='681.0' y='753'/>
+        </mxCell>
+        <mxCell id='g33' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=0;spacing=0;connectable=0;' value='재생 요청 전달' vertex='1'>
+          <mxGeometry as='geometry' height='21' width='174' x='330.0' y='880'/>
+        </mxCell>
+        <mxCell id='g34' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=12;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='채널을 바꾸거나 초기화하면&#xa;이전 응답은 무시합니다.' vertex='1'>
+          <mxGeometry as='geometry' height='43' width='207' x='89.0' y='365'/>
+        </mxCell>
+        <mxCell id='g35' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='965'/>
+        </mxCell>
+        <mxCell id='g36' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=left;fontStyle=0;' value='실선  ·  순서 흐름      점선  ·  메시지 흐름      코드 근거  ·  scripts/radio.js:208–259, 326–438' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='935' x='50' y='973'/>
+        </mxCell>
+        <mxCell id='g37' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=right;fontStyle=0;' value='8 / 9' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='85' x='985' y='973'/>
+        </mxCell>
+        <mxCell edge='1' id='media-message-return' parent='1' source='origin-peer' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;dashed=1;dashPattern=6 4;startArrow=oval;startFill=0;startSize=6;endArrow=block;endFill=0;endSize=7;strokeColor=#637CA5;exitX=0;exitY=0.821428571;exitPerimeter=0;entryX=1;entryY=0.696969697;entryPerimeter=0;' target='play'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='798.0' y='745'/>
+              <mxPoint x='798.0' y='725'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id='media-message-label' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=12;fontColor=#185A94;fontStyle=1;spacing=0;connectable=0;' value='미디어 응답' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='91' x='697.0' y='728'/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram><diagram id='bpmn-resolver' name='BPMN · 주소 조회'>
+    <mxGraphModel arrows='1' background='#FFFFFF' connect='1' dx='1120' dy='1150' fold='1' grid='0' gridSize='10' guides='1' math='0' page='1' pageHeight='1150' pageScale='1' pageWidth='1120' shadow='0' tooltips='1'>
+      <root>
+        <mxCell id='0'/>
+        <mxCell id='1' parent='0'/>
+        <mxCell id='g1' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=14;fontColor=#195C97;align=left;fontStyle=1;' value='BPMN · 주소 조회' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='1020' x='50' y='20'/>
+        </mxCell>
+        <mxCell id='g2' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=29;fontColor=#193249;align=left;fontStyle=1;' value='Pages Functions의 스트림 주소 처리' vertex='1'>
+          <mxGeometry as='geometry' height='40' width='1020' x='50' y='43'/>
+        </mxCell>
+        <mxCell id='g3' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=15;fontColor=#4D6276;align=left;fontStyle=0;' value='캐시 적중 여부와 URL 확보 여부에 따라 HTTP 응답까지 진행하는 과정입니다.' vertex='1'>
+          <mxGeometry as='geometry' height='24' width='1018' x='51' y='87'/>
+        </mxCell>
+        <mxCell id='g4' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='122'/>
+        </mxCell>
+        <mxCell id='g5' parent='1' style='rounded=0;fillColor=#F5F8FC;strokeColor=#A6BBCD;strokeWidth=1.25;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='934' width='994' x='68.0' y='140'/>
+        </mxCell>
+        <mxCell id='g6' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=14;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='풀  ·  Cloudflare Pages Functions' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='964' x='83.0' y='149'/>
+        </mxCell>
+        <mxCell id='start' parent='1' style='shape=mxgraph.bpmn.event;outline=standard;symbol=message;outlineConnect=0;aspect=fixed;fillColor=#FFFFFF;strokeColor=#172E45;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='34' width='34' x='439.0' y='173.0'/>
+        </mxCell>
+        <mxCell id='parse' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=service;spacingLeft=18;spacingRight=8;fontSize=14;fontColor=#172E45;fillColor=#FFFFFF;strokeColor=#68819A;strokeWidth=1.35;' value='요청 경로 및 쿼리 인자 읽기' vertex='1'>
+          <mxGeometry as='geometry' height='57' width='228' x='342.0' y='232'/>
+        </mxCell>
+        <mxCell id='params' parent='1' style='shape=mxgraph.bpmn.gateway2;outline=none;symbol=none;gwType=exclusive;perimeter=rhombusPerimeter;fillColor=#FFF7E5;strokeColor=#8A692B;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='44' width='44' x='434.0' y='317.0'/>
+        </mxCell>
+        <mxCell id='read' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=service;spacingLeft=18;spacingRight=8;fontSize=14;fontColor=#172E45;fillColor=#FFFFFF;strokeColor=#68819A;strokeWidth=1.35;' value='KV 바인딩이 있으면 캐시 조회' vertex='1'>
+          <mxGeometry as='geometry' height='57' width='228' x='342.0' y='389'/>
+        </mxCell>
+        <mxCell id='hit' parent='1' style='shape=mxgraph.bpmn.gateway2;outline=none;symbol=none;gwType=exclusive;perimeter=rhombusPerimeter;fillColor=#FFF7E5;strokeColor=#8A692B;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='44' width='44' x='434.0' y='478.0'/>
+        </mxCell>
+        <mxCell id='resolve' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=service;spacingLeft=18;spacingRight=8;fontSize=14;fontColor=#172E45;fillColor=#FFFFFF;strokeColor=#68819A;strokeWidth=1.35;' value='방송국 템플릿에서 URL 조회' vertex='1'>
+          <mxGeometry as='geometry' height='61' width='228' x='342.0' y='550'/>
+        </mxCell>
+        <mxCell id='found' parent='1' style='shape=mxgraph.bpmn.gateway2;outline=none;symbol=none;gwType=exclusive;perimeter=rhombusPerimeter;fillColor=#FFF7E5;strokeColor=#8A692B;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='44' width='44' x='434.0' y='643.0'/>
+        </mxCell>
+        <mxCell id='write' parent='1' style='html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;shape=mxgraph.bpmn.task2;rectStyle=rounded;size=10;taskMarker=service;spacingLeft=18;spacingRight=8;fontSize=14;fontColor=#172E45;fillColor=#FFFFFF;strokeColor=#68819A;strokeWidth=1.35;' value='KV 사용 시 저장 예약 (waitUntil)' vertex='1'>
+          <mxGeometry as='geometry' height='58' width='228' x='342.0' y='718'/>
+        </mxCell>
+        <mxCell id='error-merge' parent='1' style='shape=mxgraph.bpmn.gateway2;outline=none;symbol=none;gwType=exclusive;perimeter=rhombusPerimeter;fillColor=#FFF7E5;strokeColor=#8A692B;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='36' width='36' x='176.0' y='805.0'/>
+        </mxCell>
+        <mxCell id='url-merge' parent='1' style='shape=mxgraph.bpmn.gateway2;outline=none;symbol=none;gwType=exclusive;perimeter=rhombusPerimeter;fillColor=#FFF7E5;strokeColor=#8A692B;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='36' width='36' x='438.0' y='805.0'/>
+        </mxCell>
+        <mxCell id='route' parent='1' style='shape=mxgraph.bpmn.gateway2;outline=none;symbol=none;gwType=exclusive;perimeter=rhombusPerimeter;fillColor=#FFF7E5;strokeColor=#8A692B;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='44' width='44' x='434.0' y='882.0'/>
+        </mxCell>
+        <mxCell id='error' parent='1' style='shape=mxgraph.bpmn.event;outline=end;symbol=message;outlineConnect=0;aspect=fixed;fillColor=#FFFFFF;strokeColor=#172E45;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='36' width='36' x='176.0' y='996.0'/>
+        </mxCell>
+        <mxCell id='json' parent='1' style='shape=mxgraph.bpmn.event;outline=end;symbol=message;outlineConnect=0;aspect=fixed;fillColor=#FFFFFF;strokeColor=#172E45;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='36' width='36' x='371.0' y='996.0'/>
+        </mxCell>
+        <mxCell id='redirect' parent='1' style='shape=mxgraph.bpmn.event;outline=end;symbol=message;outlineConnect=0;aspect=fixed;fillColor=#FFFFFF;strokeColor=#172E45;strokeWidth=1.35;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='36' width='36' x='630.0' y='996.0'/>
+        </mxCell>
+        <mxCell edge='1' id='g7' parent='1' source='start' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='parse'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g8' parent='1' source='parse' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='params'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g9' parent='1' source='params' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='read'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g10' parent='1' source='params' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='error-merge'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='194.0' y='339'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g11' parent='1' source='read' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='hit'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g12' parent='1' source='hit' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='resolve'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g13' parent='1' source='hit' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=1;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;' target='url-merge'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='758.0' y='500'/>
+              <mxPoint x='758.0' y='823'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g14' parent='1' source='resolve' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='found'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g15' parent='1' source='found' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='write'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g16' parent='1' source='found' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;' target='error-merge'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='263.0' y='665'/>
+              <mxPoint x='263.0' y='823'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g17' parent='1' source='write' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='url-merge'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g18' parent='1' source='url-merge' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='route'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell edge='1' id='g19' parent='1' source='route' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='json'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='389.0' y='904'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g20' parent='1' source='route' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='redirect'>
+          <mxGeometry as='geometry' relative='1'>
+            <Array as='points'>
+              <mxPoint x='648.0' y='904'/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge='1' id='g21' parent='1' source='error-merge' style='edgeStyle=segmentEdgeStyle;rounded=1;arcSize=10;strokeWidth=1.35;endArrow=block;endFill=1;endSize=6;strokeColor=#53687A;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;' target='error'>
+          <mxGeometry as='geometry' relative='1'/>
+        </mxCell>
+        <mxCell id='g22' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='GET /api/url 또는 /stream' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='265' x='486.0' y='176'/>
+        </mxCell>
+        <mxCell id='g23' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='stn·ch·city 중 하나라도 있는가?' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='330' x='490.0' y='325'/>
+        </mxCell>
+        <mxCell id='g24' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='아니요' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='81' x='235.0' y='309'/>
+        </mxCell>
+        <mxCell id='g25' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='예' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='42' x='469.0' y='366'/>
+        </mxCell>
+        <mxCell id='g26' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='캐시 적중?' vertex='1'>
+          <mxGeometry as='geometry' height='21' width='130' x='505.0' y='472'/>
+        </mxCell>
+        <mxCell id='g27' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#185A94;fontStyle=0;spacing=0;connectable=0;' value='예 · 캐시 URL 사용' vertex='1'>
+          <mxGeometry as='geometry' height='21' width='148' x='595.0' y='509'/>
+        </mxCell>
+        <mxCell id='g28' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='아니요 / KV 미설정' vertex='1'>
+          <mxGeometry as='geometry' height='21' width='158' x='470.0' y='525'/>
+        </mxCell>
+        <mxCell id='g29' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=12;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='고정 주소 반환 또는 방송사별 동적 조회' vertex='1'>
+          <mxGeometry as='geometry' height='36' width='171' x='584.0' y='564'/>
+        </mxCell>
+        <mxCell id='g30' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='주소가 확보됐는가?' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='170' x='490.0' y='651'/>
+        </mxCell>
+        <mxCell id='g31' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='아니요' vertex='1'>
+          <mxGeometry as='geometry' height='23' width='81' x='285.0' y='636'/>
+        </mxCell>
+        <mxCell id='g32' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='예' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='42' x='471.0' y='691'/>
+        </mxCell>
+        <mxCell id='g33' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='성공 응답의 요청 경로' vertex='1'>
+          <mxGeometry as='geometry' height='22' width='255' x='486.0' y='869'/>
+        </mxCell>
+        <mxCell id='g34' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#185A94;fontStyle=1;spacing=0;connectable=0;' value='/api/url' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='88' x='288.0' y='938'/>
+        </mxCell>
+        <mxCell id='g35' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#185A94;fontStyle=1;spacing=0;connectable=0;' value='/stream' vertex='1'>
+          <mxGeometry as='geometry' height='20' width='85' x='659.0' y='938'/>
+        </mxCell>
+        <mxCell id='g36' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='400 Bad Request' vertex='1'>
+          <mxGeometry as='geometry' height='21' width='182' x='103.0' y='1038'/>
+        </mxCell>
+        <mxCell id='g37' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='200  ·  JSON { url }' vertex='1'>
+          <mxGeometry as='geometry' height='21' width='186' x='296.0' y='1038'/>
+        </mxCell>
+        <mxCell id='g38' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=center;strokeColor=none;fillColor=none;fontSize=13;fontColor=#172E45;fontStyle=1;spacing=0;connectable=0;' value='302  ·  Location' vertex='1'>
+          <mxGeometry as='geometry' height='21' width='174' x='561.0' y='1038'/>
+        </mxCell>
+        <mxCell id='g39' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;align=left;strokeColor=none;fillColor=none;fontSize=13;fontColor=#4A6075;fontStyle=0;spacing=0;connectable=0;' value='URL 조회나 KV 처리에서 발생한 예외도 400으로 응답합니다.' vertex='1'>
+          <mxGeometry as='geometry' height='56' width='241' x='785.0' y='910'/>
+        </mxCell>
+        <mxCell id='g40' parent='1' style='strokeColor=none;fillColor=#D8E3ED;connectable=0;' value='' vertex='1'>
+          <mxGeometry as='geometry' height='1' width='1020' x='50' y='1105'/>
+        </mxCell>
+        <mxCell id='g41' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=left;fontStyle=0;' value='코드 근거  ·  functions/api/url.js  /  functions/stream.js  /  getUrlCached.js  /  getUrl.js' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='935' x='50' y='1113'/>
+        </mxCell>
+        <mxCell id='g42' parent='1' style='text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;connectable=0;fontSize=12;fontColor=#4D6276;align=right;fontStyle=0;' value='9 / 9' vertex='1'>
+          <mxGeometry as='geometry' height='18' width='85' x='985' y='1113'/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

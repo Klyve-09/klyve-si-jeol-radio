@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="844" viewBox="0 0 1100 844" role="img" aria-labelledby="title description">
   <title id="title">KMP 라디오 전체 서버 구성</title>
-  <desc id="description">상단 사용자 기기가 가운데 Cloudflare의 웹 파일 호스팅과 공통 API에 연결된다. Worker는 채널 카탈로그와 두 KV 저장소를 사용하고 하단의 방송사 주소 API와 편성표 공급처를 조회한다. 오른쪽 초록색 화살표는 사용자 기기에서 방송 스트림 서버로 향하는 직접 재생 연결이다.</desc>
+  <desc id="description">사용자 기기 → Cloudflare 웹 정적 파일·공통 API. Worker → 채널 카탈로그·Workers KV 캐시·방송사 API·편성표 공급처. 오른쪽 초록색 화살표는 방송 스트림 서버 직접 재생 경로</desc>
   <defs>
     <marker id="request-head" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="#58728e"/>
@@ -50,15 +50,15 @@
   <g id="client" text-anchor="middle">
     <rect x="62" y="24" width="976" height="110" rx="14" fill="#173453"/>
     <text x="550" y="51" class="card-meta" fill="#c6dcf1">사용자 기기</text>
-    <text x="550" y="81" font-size="25" font-weight="700" fill="#fff">KMP 앱 · 웹 플레이어</text>
-    <text x="550" y="107" class="card-detail" fill="#e1edf8">iOS · macOS · Windows · Linux · Android · Web</text>
+    <text x="550" y="81" font-size="25" font-weight="700" fill="#fff">네이티브 앱 · 웹 앱</text>
+    <text x="550" y="107" class="card-detail" fill="#e1edf8">iOS · macOS · Windows · Linux · Android · 웹</text>
   </g>
 
   <g id="cloudflare-runtime" text-anchor="middle">
     <rect x="62" y="281" width="216" height="94" rx="13" fill="#e8f3ff" stroke="#81a9cf" stroke-width="1.5"/>
     <text x="170" y="307" class="card-meta" fill="#365c80">정적 파일 호스팅</text>
     <text x="170" y="334" class="card-title" fill="#163856">Static Assets</text>
-    <text x="170" y="357" class="card-detail" fill="#375575">웹 빌드 파일 제공</text>
+    <text x="170" y="357" class="card-detail" fill="#375575">웹 정적 파일 제공</text>
 
     <rect x="321" y="281" width="256" height="94" rx="13" fill="#145496"/>
     <text x="449" y="307" class="card-meta" fill="#d5e8fb">Cloudflare Worker</text>
@@ -92,12 +92,12 @@
 
   <g id="broadcast-systems" text-anchor="middle">
     <rect x="109" y="722" width="220" height="63" rx="12" fill="#edf0f4" stroke="#a3aebd" stroke-width="1.5"/>
-    <text x="219" y="749" class="card-title" fill="#28364b">방송사 주소 API</text>
+    <text x="219" y="749" class="card-title" fill="#28364b">방송사 재생 주소 API</text>
     <text x="219" y="773" class="card-detail" fill="#475871">동적 재생 주소 발급</text>
 
     <rect x="446" y="722" width="220" height="63" rx="12" fill="#edf0f4" stroke="#a3aebd" stroke-width="1.5"/>
     <text x="556" y="749" class="card-title" fill="#28364b">편성표 공급처</text>
-    <text x="556" y="773" class="card-detail" fill="#475871">방송 편성 원본 제공</text>
+    <text x="556" y="773" class="card-detail" fill="#475871">편성표 원본 제공</text>
 
     <rect x="824" y="722" width="220" height="63" rx="12" fill="#e9f6f3" stroke="#69aba2" stroke-width="1.5"/>
     <text x="934" y="749" class="card-title" fill="#145d54">방송 스트림 서버</text>
@@ -106,7 +106,7 @@
 
   <g id="connection-labels" text-anchor="middle">
     <rect x="65" y="157" width="210" height="30" rx="10" class="label-box"/>
-    <text x="170" y="177" class="route-label">HTTPS · 웹 파일 (Web)</text>
+    <text x="170" y="177" class="route-label">HTTPS · 웹 정적 파일</text>
     <rect x="351" y="157" width="196" height="30" rx="10" class="label-box"/>
     <text x="449" y="177" class="route-label">HTTPS · 공통 API 조회</text>
     <text x="622" y="318" font-size="14" font-weight="600" fill="#9a561c">정기 실행</text>
@@ -114,12 +114,12 @@
     <rect x="165" y="457" width="106" height="30" rx="10" class="label-box"/>
     <text x="218" y="477" class="route-label">설정 읽기</text>
     <rect x="379" y="457" width="140" height="30" rx="10" class="label-box"/>
-    <text x="449" y="477" class="route-label">주소 읽기·쓰기</text>
+    <text x="449" y="477" class="route-label">재생 주소 읽기·쓰기</text>
     <rect x="604" y="457" width="150" height="30" rx="10" class="label-box"/>
     <text x="679" y="477" class="route-label">편성표 읽기·쓰기</text>
 
     <rect x="117" y="642" width="204" height="30" rx="10" class="label-box"/>
-    <text x="219" y="662" class="route-label">HTTPS · 동적 주소 조회</text>
+    <text x="219" y="662" class="route-label">HTTPS · 동적 재생 주소 조회</text>
     <rect x="462" y="642" width="188" height="30" rx="10" class="label-box"/>
     <text x="556" y="662" class="route-label">HTTPS · 편성표 수집</text>
     <rect x="850" y="360" width="168" height="54" rx="12" fill="#e9f6f3" stroke="#8ac0b9"/>
