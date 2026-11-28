@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="844" viewBox="0 0 1100 844" role="img" aria-labelledby="title description">
+  <title id="title">KMP 라디오 전체 서버 구성</title>
+  <desc id="description">상단 사용자 기기가 가운데 Cloudflare의 웹 파일 호스팅과 공통 API에 연결된다. Worker는 채널 카탈로그와 두 KV 저장소를 사용하고 하단의 방송사 주소 API와 편성표 공급처를 조회한다. 오른쪽 초록색 화살표는 사용자 기기에서 방송 스트림 서버로 향하는 직접 재생 연결이다.</desc>
+  <defs>
+    <marker id="request-head" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#58728e"/>
+    </marker>
+    <marker id="cron-head" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#9a561c"/>
+    </marker>
+    <marker id="media-head" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#08776c"/>
+    </marker>
+    <style>
+      text { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
+      .layer-title { font-size: 18px; font-weight: 700; fill: #1c456b; }
+      .layer-detail { font-size: 14px; fill: #486581; }
+      .card-title { font-size: 21px; font-weight: 700; }
+      .card-detail { font-size: 16px; }
+      .card-meta { font-size: 14px; font-weight: 600; }
+      .route-label { font-size: 15px; font-weight: 600; fill: #3c5772; }
+      .label-box { fill: #fff; stroke: #ccd9e7; }
+      .request { fill: none; stroke: #58728e; stroke-width: 2.2; marker-end: url(#request-head); }
+      .cron { fill: none; stroke: #9a561c; stroke-width: 2.4; stroke-dasharray: 6 5; marker-end: url(#cron-head); }
+      .media { fill: none; stroke: #08776c; stroke-width: 3.8; marker-end: url(#media-head); }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1098" height="842" rx="20" fill="#fff" stroke="#d3dfec" stroke-width="2"/>
+  <rect x="31" y="209" width="803" height="400" rx="16" fill="#f7faff" stroke="#8ba8c4" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <rect x="31" y="680" width="1038" height="122" rx="16" fill="#f6f8fb" stroke="#a3afbd" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="50" y="238" class="layer-title">Cloudflare</text>
+  <text x="50" y="258" class="layer-detail">서비스 도메인</text>
+  <text x="50" y="707" class="layer-title" fill="#28364b">방송사 및 공급처</text>
+
+  <g id="connections" stroke-linejoin="round" stroke-linecap="round">
+    <path id="client-to-assets" class="request" d="M170 134 V281"/>
+    <path id="client-to-api" class="request" d="M449 134 V281"/>
+    <path id="cron-to-api" class="cron" d="M668 331 H577"/>
+
+    <path id="api-to-catalog" class="request" d="M392 375 V429 Q392 439 382 439 H228 Q218 439 218 449 V500"/>
+    <path id="api-to-radio-cache" class="request" d="M449 375 V500"/>
+    <path id="api-to-epg-cache" class="request" d="M506 375 V429 Q506 439 516 439 H669 Q679 439 679 449 V500"/>
+
+    <path id="api-to-broadcaster" class="request" d="M340 375 V394 Q340 402 332 402 H94 Q86 402 86 410 V622 Q86 630 94 630 H211 Q219 630 219 638 V722"/>
+    <path id="api-to-schedule-source" class="request" d="M558 375 V394 Q558 402 566 402 H786 Q794 402 794 410 V622 Q794 630 786 630 H564 Q556 630 556 638 V722"/>
+    <path id="client-to-stream" class="media" d="M934 134 V722"/>
+  </g>
+
+  <g id="client" text-anchor="middle">
+    <rect x="62" y="24" width="976" height="110" rx="14" fill="#173453"/>
+    <text x="550" y="51" class="card-meta" fill="#c6dcf1">사용자 기기</text>
+    <text x="550" y="81" font-size="25" font-weight="700" fill="#fff">KMP 앱 · 웹 플레이어</text>
+    <text x="550" y="107" class="card-detail" fill="#e1edf8">iOS · macOS · Windows · Linux · Android · Web</text>
+  </g>
+
+  <g id="cloudflare-runtime" text-anchor="middle">
+    <rect x="62" y="281" width="216" height="94" rx="13" fill="#e8f3ff" stroke="#81a9cf" stroke-width="1.5"/>
+    <text x="170" y="307" class="card-meta" fill="#365c80">정적 파일 호스팅</text>
+    <text x="170" y="334" class="card-title" fill="#163856">Static Assets</text>
+    <text x="170" y="357" class="card-detail" fill="#375575">웹 빌드 파일 제공</text>
+
+    <rect x="321" y="281" width="256" height="94" rx="13" fill="#145496"/>
+    <text x="449" y="307" class="card-meta" fill="#d5e8fb">Cloudflare Worker</text>
+    <text x="449" y="334" class="card-title" fill="#fff">공통 API</text>
+    <text x="449" y="357" class="card-detail" fill="#e6f0fa">채널 목록 · 재생 주소 · 편성표</text>
+
+    <rect x="668" y="281" width="142" height="94" rx="13" fill="#fff3e6" stroke="#cc9a64" stroke-width="1.5"/>
+    <text x="739" y="307" class="card-meta" fill="#805329">스케줄러</text>
+    <text x="739" y="333" font-size="19" font-weight="700" fill="#653513">Cron Trigger</text>
+    <text x="739" y="357" class="card-detail" fill="#805329">편성표 갱신</text>
+  </g>
+
+  <g id="cloudflare-data" text-anchor="middle">
+    <rect x="130" y="500" width="176" height="85" rx="13" fill="#f0f6fd" stroke="#8baaca" stroke-width="1.5"/>
+    <text x="218" y="529" class="card-meta" fill="#365c80">내장 JSON</text>
+    <text x="218" y="552" font-size="19" font-weight="700" fill="#173b5e">채널 카탈로그</text>
+    <text x="218" y="573" font-size="14" fill="#375575">채널 ID · 방송사 코드</text>
+
+    <path d="M361 507 C361 496 537 496 537 507 V575 C537 589 361 589 361 575 Z" fill="#eaf3ff" stroke="#769cc1" stroke-width="1.5"/>
+    <path d="M361 507 C361 516 537 516 537 507" fill="none" stroke="#769cc1" stroke-width="1.3"/>
+    <text x="449" y="530" class="card-meta" fill="#325d84">Workers KV</text>
+    <text x="449" y="552" font-size="19" font-weight="700" fill="#173b5e">재생 주소 캐시</text>
+    <text x="449" y="573" font-size="14" fill="#375575">RADIO_CACHE</text>
+
+    <path d="M591 507 C591 496 767 496 767 507 V575 C767 589 591 589 591 575 Z" fill="#eaf3ff" stroke="#769cc1" stroke-width="1.5"/>
+    <path d="M591 507 C591 516 767 516 767 507" fill="none" stroke="#769cc1" stroke-width="1.3"/>
+    <text x="679" y="530" class="card-meta" fill="#325d84">Workers KV</text>
+    <text x="679" y="552" font-size="19" font-weight="700" fill="#173b5e">편성표 캐시</text>
+    <text x="679" y="573" font-size="14" fill="#375575">EPG_CACHE</text>
+  </g>
+
+  <g id="broadcast-systems" text-anchor="middle">
+    <rect x="109" y="722" width="220" height="63" rx="12" fill="#edf0f4" stroke="#a3aebd" stroke-width="1.5"/>
+    <text x="219" y="749" class="card-title" fill="#28364b">방송사 주소 API</text>
+    <text x="219" y="773" class="card-detail" fill="#475871">동적 재생 주소 발급</text>
+
+    <rect x="446" y="722" width="220" height="63" rx="12" fill="#edf0f4" stroke="#a3aebd" stroke-width="1.5"/>
+    <text x="556" y="749" class="card-title" fill="#28364b">편성표 공급처</text>
+    <text x="556" y="773" class="card-detail" fill="#475871">방송 편성 원본 제공</text>
+
+    <rect x="824" y="722" width="220" height="63" rx="12" fill="#e9f6f3" stroke="#69aba2" stroke-width="1.5"/>
+    <text x="934" y="749" class="card-title" fill="#145d54">방송 스트림 서버</text>
+    <text x="934" y="773" class="card-detail" fill="#2c675f">HLS · 오디오 전송</text>
+  </g>
+
+  <g id="connection-labels" text-anchor="middle">
+    <rect x="65" y="157" width="210" height="30" rx="10" class="label-box"/>
+    <text x="170" y="177" class="route-label">HTTPS · 웹 파일 (Web)</text>
+    <rect x="351" y="157" width="196" height="30" rx="10" class="label-box"/>
+    <text x="449" y="177" class="route-label">HTTPS · 공통 API 조회</text>
+    <text x="622" y="318" font-size="14" font-weight="600" fill="#9a561c">정기 실행</text>
+
+    <rect x="165" y="457" width="106" height="30" rx="10" class="label-box"/>
+    <text x="218" y="477" class="route-label">설정 읽기</text>
+    <rect x="379" y="457" width="140" height="30" rx="10" class="label-box"/>
+    <text x="449" y="477" class="route-label">주소 읽기·쓰기</text>
+    <rect x="604" y="457" width="150" height="30" rx="10" class="label-box"/>
+    <text x="679" y="477" class="route-label">편성표 읽기·쓰기</text>
+
+    <rect x="117" y="642" width="204" height="30" rx="10" class="label-box"/>
+    <text x="219" y="662" class="route-label">HTTPS · 동적 주소 조회</text>
+    <rect x="462" y="642" width="188" height="30" rx="10" class="label-box"/>
+    <text x="556" y="662" class="route-label">HTTPS · 편성표 수집</text>
+    <rect x="850" y="360" width="168" height="54" rx="12" fill="#e9f6f3" stroke="#8ac0b9"/>
+    <text x="934" y="383" font-size="16" font-weight="700" fill="#08776c">플레이어 직접 재생</text>
+    <text x="934" y="403" font-size="14" fill="#2c675f">HTTPS · HLS/오디오</text>
+  </g>
+
+  <g id="legend" stroke-linecap="round">
+    <path class="request" d="M45 823 H81"/>
+    <text x="94" y="828" class="layer-detail">조회 · 캐시 접근</text>
+    <path class="cron" d="M248 823 H284"/>
+    <text x="297" y="828" class="layer-detail">편성표 정기 실행</text>
+    <path class="media" d="M460 823 H496"/>
+    <text x="509" y="828" class="layer-detail">음원 직접 재생</text>
+  </g>
+</svg>
