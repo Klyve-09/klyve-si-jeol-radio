@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>모디오 브라우저 fetch 실패 예제</title>
+    <style>
+      body {
+        max-width: 44rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        font: 1rem/1.6 system-ui, sans-serif;
+      }
+
+      section { margin-block: 2rem; }
+      button { font: inherit; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>모디오 브라우저 fetch 실패 예제</h1>
+      <p>
+        이 페이지의 JavaScript가 모디오에 직접 요청합니다.
+        샘플과 같은 출처에서 검증하려면 <code>http://localhost:5173</code>에서 열어 주세요.
+      </p>
+
+      <section aria-labelledby="channels-title">
+        <h2 id="channels-title">채널 목록 조회</h2>
+        <p>CDN 매니페스트의 <code>channels</code>를 읽어 채널 JSON을 요청합니다.</p>
+        <button id="channels-button" type="button">채널 목록 요청</button>
+        <pre id="channels-result" role="status">실행 대기 중</pre>
+      </section>
+
+      <section aria-labelledby="stream-title">
+        <h2 id="stream-title">SBS 파워FM의 302 Location 읽기</h2>
+        <p>
+          두 요청 모두 <code>redirect: "manual"</code>을 사용합니다.
+          브라우저가 리디렉션 응답을 <code>opaqueredirect</code>로 반환하면
+          JavaScript에는 <code>status: 0</code>과 <code>Location: null</code>이 표시됩니다.
+        </p>
+        <button id="stream-cors-button" type="button">기본 CORS 요청</button>
+        <pre id="stream-cors-result" role="status">실행 대기 중</pre>
+        <button id="stream-no-cors-button" type="button">no-cors 응답 확인</button>
+        <pre id="stream-no-cors-result" role="status">실행 대기 중</pre>
+      </section>
+
+      <p>
+        JavaScript가 <code>TypeError</code>를 받으면 브라우저 개발자 도구의 Network 탭에서
+        해당 요청의 HTTP 상태와 CORS 헤더를 확인할 수 있습니다.
+      </p>
+    </main>
+
+    <script type="module">
+      const cdnBaseUrl = "https://radio-cdn.gemiso.com/static/";
+      const streamUrl = "https://radio-api.gemiso.com/api/v1/channels/KGA-CH-0007/stream";
+
+      async function loadChannels() {
+        const manifest = await fetchJson(`${cdnBaseUrl}manifest.json`, "매니페스트");
+        if (typeof manifest.channels !== "string" || !manifest.channels.endsWith(".json")) {
+          throw new Error("매니페스트에 채널 JSON 파일명이 없습니다.");
+        }
+
+        const catalogUrl = cdnBaseUrl + encodeURIComponent(manifest.channels);
+        await fetchJson(catalogUrl, "채널 목록");
+        return "채널 JSON을 읽었습니다.";
+      }
+
+      async function fetchJson(url, label) {
+        const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+        if (!response.ok) {
+          throw new Error(`${label} HTTP ${response.status}`);
+        }
+        return response.json();
+      }
+
+      async function readStreamLocation(mode) {
+        const response = await fetch(streamUrl, {
+          mode,
+          redirect: "manual",
+          signal: AbortSignal.timeout(10000),
+        });
+
+        // 헤더를 읽을 수 있는 경우에도 주소에 들어 있는 토큰은 표시하지 않는다.
+        const location = response.headers.get("Location") === null ? "null" : "값 확인됨";
+        return `응답 유형: ${response.type}\nstatus: ${response.status}\nLocation: ${location}`;
+      }
+
+      function bindProbe(buttonId, resultId, probe) {
+        const button = document.getElementById(buttonId);
+        const result = document.getElementById(resultId);
+
+        button.addEventListener("click", async () => {
+          button.disabled = true;
+          result.textContent = "요청 중…";
+          try {
+            result.textContent = await probe();
+          } catch (error) {
+            result.textContent = `응답을 읽을 수 없음 · ${error.name}: ${error.message}`;
+          } finally {
+            button.disabled = false;
+          }
+        });
+      }
+
+      bindProbe("channels-button", "channels-result", loadChannels);
+      bindProbe("stream-cors-button", "stream-cors-result", () => readStreamLocation("cors"));
+      bindProbe("stream-no-cors-button", "stream-no-cors-result", () => {
+        return readStreamLocation("no-cors");
+      });
+    </script>
+  </body>
+</html>

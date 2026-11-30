@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>모디오 라디오 샘플</title>
+  </head>
+  <body>
+    <main class="sample">
+      <h1>모디오 라디오 샘플</h1>
+      <div class="layout">
+        <section aria-labelledby="player-heading">
+          <h2 id="player-heading">라이브 재생</h2>
+          <label for="channel">채널</label>
+          <select id="channel" disabled></select>
+          <div class="channel-id">채널 ID <code id="channel-id">—</code></div>
+          <button id="reload-channels" type="button" hidden>채널 목록 다시 조회</button>
+          <button id="resolve-stream" type="button" disabled>재생 주소 조회</button>
+          <p id="media-status" class="media-status" role="status">재생 주소 조회 대기</p>
+          <audio id="audio" aria-label="라디오 오디오" controls preload="none" hidden></audio>
+        </section>
+
+        <section aria-labelledby="requests-heading">
+          <h2 id="requests-heading">요청 흐름</h2>
+          <dl class="requests">
+            <div>
+              <dt>채널 목록 <code>GET /local/channels</code></dt>
+              <dd id="catalog-status" role="status">대기</dd>
+            </div>
+            <div>
+              <dt>재생 주소 <code>GET /local/stream</code></dt>
+              <dd id="stream-status" role="status">대기</dd>
+            </div>
+            <div>
+              <dt>프로그램 편성 <code>GET /local/epg</code></dt>
+              <dd id="epg-request-status" role="status">대기</dd>
+            </div>
+            <div>
+              <dt>선곡표 <code>GET /local/now-playing</code></dt>
+              <dd id="track-request-status" role="status">대기</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <div class="layout broadcast-guide">
+        <section aria-labelledby="epg-heading">
+          <h2 id="epg-heading">프로그램 편성표</h2>
+          <p id="epg-message" class="guide-message" role="status">채널 선택 대기</p>
+          <dl id="program-window" class="program-window" hidden>
+            <div id="current-program" class="program">
+              <dt>현재 방송</dt>
+              <dd class="program-body">
+                <img id="program-image" alt="" decoding="async" referrerpolicy="no-referrer" hidden>
+                <div>
+                  <strong data-title></strong>
+                  <p class="guide-meta" data-detail></p>
+                  <p class="guide-description" data-description hidden></p>
+                </div>
+              </dd>
+            </div>
+            <div id="next-program" class="program">
+              <dt>다음 방송</dt>
+              <dd>
+                <strong data-title></strong>
+                <p class="guide-meta" data-detail></p>
+                <p class="guide-description" data-description hidden></p>
+              </dd>
+            </div>
+          </dl>
+          <details id="today-epg" hidden>
+            <summary>오늘 편성표</summary>
+            <ol id="today-programs" class="guide-list"></ol>
+          </details>
+        </section>
+
+        <section aria-labelledby="tracks-heading">
+          <h2 id="tracks-heading">선곡표</h2>
+          <p id="tracks-message" class="guide-message" role="status">채널 선택 대기</p>
+          <ol id="track-list" class="guide-list" aria-label="최근 선곡" hidden></ol>
+        </section>
+      </div>
+
+      <section id="source-json" class="source-json" aria-labelledby="source-heading" hidden>
+        <h2 id="source-heading">CDN 원본 JSON</h2>
+        <div id="source-files"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
