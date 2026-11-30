@@ -1,29 +1,59 @@
 # 플랫폼 구현 예제
 
 - [적용 범위와 검증 기준](../../AGENTS.md)
-- 예제의 `UserDto`·`UserSwift`·`LoginApi`·`Xxx*`는 해당 피처의 타입·API로 교체
+- 예제의 `RadioRepository`·`Xxx*`는 해당 피처의 타입·API로 교체
+- 필드·오류 코드는 [공통 API 계약](../02_api/kmp_radio_server_architecture.md#공통-api) 기준
 
 ## KMP Repository
 
+- `shared/commonMain`의 계약·결과 타입·순수 mapper
+- 편성표 조회도 같은 형식으로 추가
+- 채널 모델 이름은 코루틴 `Channel`과 겹치지 않게 `RadioChannel`
+- `classifyApiError`는 모든 플랫폼이 HTTP 상태와 `error.code`를 같은 규칙으로 해석하는 순수 함수
+
 ```kotlin
-interface LoginRepository {
-    suspend fun login(request: LoginRequest): LoginResult
+interface RadioRepository {
+    suspend fun getChannels(): ChannelListResult
+    suspend fun getStream(channelId: String): StreamResult
 }
 
-data class LoginRequest(
-    val id: String,
-    val password: String,
+data class RadioChannel(
+    val channelId: String,
+    val name: String,
+    val region: String,
+    val supportsWebPlayback: Boolean,
+    val supportsSchedule: Boolean,
 )
 
-sealed class LoginResult {
-    data class Success(val user: UserDto) : LoginResult()
-    data class Failure(val error: LoginError) : LoginResult()
+enum class StreamFormat { HLS, MP3, AAC }
+
+data class StreamSource(
+    val url: String,
+    val format: StreamFormat,
+    val expiresAt: String?, // ISO 8601. 만료 시각을 모르면 null
+)
+
+sealed interface ChannelListResult {
+    data class Success(val channels: List<RadioChannel>) : ChannelListResult
+    data class Failure(val error: RadioError) : ChannelListResult
 }
 
-sealed class LoginError {
-    data object InvalidCredential : LoginError()
-    data object Network : LoginError()
-    data class Unknown(val message: String?) : LoginError()
+sealed interface StreamResult {
+    data class Success(val source: StreamSource) : StreamResult
+    data class Failure(val error: RadioError) : StreamResult
+}
+
+sealed interface RadioError {
+    data object ChannelNotFound : RadioError
+    data object StreamUnavailable : RadioError
+    data object Network : RadioError
+    data class Unknown(val httpStatus: Int?) : RadioError
+}
+
+fun classifyApiError(httpStatus: Int, code: String?): RadioError = when (code) {
+    "CHANNEL_NOT_FOUND" -> RadioError.ChannelNotFound
+    "STREAM_UNAVAILABLE" -> RadioError.StreamUnavailable
+    else -> RadioError.Unknown(httpStatus) // 모르는 code는 HTTP 상태로 판단
 }
 ```
 
@@ -50,7 +80,7 @@ kotlin {
 ```kotlin
 @HiltViewModel
 class XxxViewModel @Inject constructor(
-    private val repo: XxxRepository,   // KMP Repository 인터페이스
+    private val repo: RadioRepository,   // KMP Repository 인터페이스
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(XxxState())
@@ -60,98 +90,186 @@ class XxxViewModel @Inject constructor(
     val effect = _effect.receiveAsFlow()
 
     fun onEvent(event: XxxEvent) = viewModelScope.launch {
-        // State 갱신, Repository 호출, Effect 처리
+        _state.update { it.copy(isLoading = true) }
+        // Repository 호출, State 갱신, Effect 전송
     }
 }
 ```
 
 ## Android Repository
 
+- `:feature:core:data`에 구현과 Hilt 바인딩 배치. [Android 데이터 모듈 ADR](../01_adr/android_data_module_adr.md)
 - `CancellationException` 재전파로 호출자 취소 유지
-- 복구 가능한 네트워크 I/O 오류를 도메인 결과로 변환. [Kotlin 코루틴 취소](https://kotlinlang.org/docs/exception-handling.html#cancellation-and-exceptions)
+- HTTP 오류는 상태와 `error.code`로, 네트워크 I/O 오류는 `RadioError.Network`로 변환. [Kotlin 코루틴 취소](https://kotlinlang.org/docs/exception-handling.html#cancellation-and-exceptions)
+- `parseErrorCode`는 공통 오류 JSON이 아니면 `null` 반환
 
 ```kotlin
 import java.io.IOException
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
+import retrofit2.HttpException
 
-class LoginRepositoryImpl @Inject constructor(
-    private val api: LoginApi,
-) : LoginRepository {
-    override suspend fun login(request: LoginRequest): LoginResult {
+class DefaultRadioRepository @Inject constructor(
+    private val api: RadioApi, // Retrofit 인터페이스
+) : RadioRepository {
+    override suspend fun getStream(channelId: String): StreamResult {
         return try {
-            val response = api.login(request)
-            LoginResult.Success(response.user)
+            StreamResult.Success(api.getStream(channelId).toModel())
         } catch (exception: CancellationException) {
             throw exception
+        } catch (exception: HttpException) {
+            val code = exception.response()?.errorBody()?.string()?.let(::parseErrorCode)
+            StreamResult.Failure(classifyApiError(exception.code(), code))
         } catch (_: IOException) {
-            LoginResult.Failure(LoginError.Network)
+            StreamResult.Failure(RadioError.Network)
         }
     }
+
+    // getChannels도 같은 형식
+}
+```
+
+```kotlin
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RadioDataModule {
+    @Binds
+    abstract fun bindRadioRepository(impl: DefaultRadioRepository): RadioRepository
 }
 ```
 
 ## iOS Repository와 Adapter
 
-### Swift Repository 프로토콜
+### Swift 모델과 Repository 프로토콜
+
+- Swift 모델은 공통 API JSON을 Codable로 디코딩
+- 도메인 실패는 결과 enum으로 반환. `throws`는 취소 전파에만 사용
 
 ```swift
-protocol LoginRepositoryProtocol {
-    func login(id: String, password: String) async throws -> LoginResultSwift
+protocol RadioRepositoryProtocol {
+    func getStream(channelId: String) async throws -> StreamResultSwift
 }
 
-enum LoginResultSwift: Equatable {
-    case success(UserSwift)
-    case failure(LoginErrorSwift)
+enum StreamResultSwift: Equatable {
+    case success(StreamSourceSwift)
+    case failure(RadioErrorSwift)
 }
 
-enum LoginErrorSwift: Equatable {
-    case invalidCredential
+enum RadioErrorSwift: Equatable {
+    case channelNotFound
+    case streamUnavailable
     case network
-    case unknown(String?)
+    case unknown(httpStatus: Int?)
+}
+
+struct StreamSourceSwift: Decodable, Equatable {
+    let url: URL
+    let format: StreamFormatSwift
+    let expiresAt: Date?
+}
+
+enum StreamFormatSwift: String, Decodable {
+    case hls, mp3, aac
+}
+
+/// 공통 API 오류 본문 `{"error": {"code": ...}}`
+struct ApiErrorBody: Decodable {
+    struct Detail: Decodable {
+        let code: String
+    }
+
+    let error: Detail
 }
 ```
 
 ### Swift Repository 구현
 
+- `Shared` import 없음. 오류 해석은 Adapter 호출
+
 ```swift
-final class DefaultLoginRepository: LoginRepositoryProtocol {
-    func login(id: String, password: String) async throws -> LoginResultSwift {
-        // iOS native implementation
-        // URLSession, Keychain, OSLog 등 iOS 네이티브 API 사용 가능
-        fatalError("Implement platform-specific logic")
+final class DefaultRadioRepository: RadioRepositoryProtocol {
+    private let baseURL: URL
+    private let session: URLSession
+    private let decoder: JSONDecoder = {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601 // API 시각은 UTC 오프셋 포함
+        return decoder
+    }()
+
+    init(baseURL: URL, session: URLSession = .shared) {
+        self.baseURL = baseURL
+        self.session = session
     }
+
+    func getStream(channelId: String) async throws -> StreamResultSwift {
+        let url = baseURL.appendingPathComponent("channels/\(channelId)/stream")
+        guard let response = try await fetch(url) else { return .failure(.network) }
+        guard response.status == 200 else {
+            let code = try? decoder.decode(ApiErrorBody.self, from: response.data).error.code
+            return .failure(RadioErrorAdapter.classify(httpStatus: response.status, code: code))
+        }
+        guard let source = try? decoder.decode(StreamSourceSwift.self, from: response.data) else {
+            return .failure(.unknown(httpStatus: response.status))
+        }
+        return .success(source)
+    }
+
+    /// 전송 실패는 nil. 취소는 호출자에게 전파
+    private func fetch(_ url: URL) async throws -> HTTPResult? {
+        do {
+            let (data, response) = try await session.data(from: url)
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            return HTTPResult(data: data, status: status)
+        } catch {
+            if Task.isCancelled { throw CancellationError() }
+            return nil
+        }
+    }
+}
+
+private struct HTTPResult {
+    let data: Data
+    let status: Int
 }
 ```
 
 ### KMP 타입 매핑
 
-- KMP 타입을 쓰는 `iosApp/Adapter`·`iosApp/Mapping` 파일에서만 `import Shared`
-- 아래 예시는 공유 타입이 Swift 모듈 최상위에 노출된 경우. Kotlin 패키지가 유지되면 생성된 패키지 경로 사용. [KMP Repository 예제](#kmp-repository)
+- `Shared`는 `iosApp/Adapter`·`iosApp/Mapping` 파일에서만 import
+- Adapter는 KMP 순수 함수를 호출하고 Swift 타입만 반환. Mapping은 KMP 타입을 Swift 타입으로 변환
+- 아래 예시는 공유 타입이 Swift 모듈 최상위에 노출되고 Kotlin `Int`가 `Int32`로 생성된 경우. 실제 이름·시그니처는 생성된 `Shared`에서 확인. [KMP Repository 예제](#kmp-repository)
 
 ```swift
+// iosApp/Adapter/RadioErrorAdapter.swift
 import Shared
 
-extension LoginResult {
-    func toSwift() -> LoginResultSwift {
-        switch self.sealedType() {
-        case .success(let value):
-            return .success(UserSwift(from: value.user))
-        case .failure(let value):
-            return .failure(value.error.toSwift())
-        }
+enum RadioErrorAdapter {
+    static func classify(httpStatus: Int, code: String?) -> RadioErrorSwift {
+        classifyApiError(httpStatus: Int32(httpStatus), code: code).toSwift()
     }
 }
+```
 
-extension LoginError {
-    func toSwift() -> LoginErrorSwift {
+```swift
+// iosApp/Mapping/RadioError+Swift.swift
+import Shared
+
+extension RadioError {
+    func toSwift() -> RadioErrorSwift {
         switch self.sealedType() {
-        case .invalidCredential:
-            return .invalidCredential
+        case .channelNotFound:
+            return .channelNotFound
+        case .streamUnavailable:
+            return .streamUnavailable
         case .network:
             return .network
         case .unknown(let value):
-            return .unknown(value.message)
+            return .unknown(httpStatus: value.httpStatus.map { Int($0) })
         }
     }
 }
@@ -163,15 +281,15 @@ extension LoginError {
 // 금지: ViewModel에서 KMP 직접 import
 import Shared
 
-final class LoginViewModel: ObservableObject { ... }
+final class ChannelListViewModel: ObservableObject { ... }
 
 // 금지: SwiftUI View에서 KMP 타입 직접 사용
-struct LoginView: View {
-    let result: LoginResult
+struct ChannelRow: View {
+    let channel: RadioChannel
 }
 
-// Swift에서 KMP Repository 인터페이스 직접 구현 금지
-final class IosLoginRepository: LoginRepository { ... }
+// 금지: Swift에서 KMP Repository 인터페이스 직접 구현
+final class IosRadioRepository: RadioRepository { ... }
 ```
 
 ## iOS ViewModel과 View
@@ -263,14 +381,14 @@ struct XxxToggleView: View {
 ```swift
 @MainActor
 final class AppContainer {
-    let loginRepository: any LoginRepositoryProtocol
+    let radioRepository: any RadioRepositoryProtocol
 
-    init() {
-        self.loginRepository = DefaultLoginRepository()
+    init(apiBaseURL: URL) {
+        self.radioRepository = DefaultRadioRepository(baseURL: apiBaseURL)
     }
 
-    func makeLoginViewModel() -> LoginViewModel {
-        LoginViewModel(repo: loginRepository)
+    func makeChannelListViewModel() -> ChannelListViewModel {
+        ChannelListViewModel(repo: radioRepository)
     }
 }
 ```
@@ -308,21 +426,22 @@ fun main() {
 
 - Vite 진입점에서 HTTP Repository를 스토어에 주입
 - `getSnapshot()`은 상태 변경 전까지 동일한 읽기 전용 객체 반환
-- 화면 제거 시 구독 해제 함수 호출
-- React는 `subscribe`·`getSnapshot`을 `useSyncExternalStore`에 전달 가능. [React 스토어 구독](https://react.dev/reference/react/useSyncExternalStore)
+- `subscribe`·`getSnapshot`은 스토어 생성 시 한 번 만든 함수 사용. 렌더마다 새 함수를 넘기면 매번 재구독
+- React 화면은 `useSyncExternalStore`로 구독. 화면 제거 시 구독 해제는 React가 처리. [React 스토어 구독](https://react.dev/reference/react/useSyncExternalStore)
 
-```typescript
-export function mountRadioApp() {
+```tsx
+import { useSyncExternalStore } from "react"
+import { createRoot } from "react-dom/client"
+
+export function mountRadioApp(container: HTMLElement) {
   const repository = createHttpRadioRepository("/api/v1")
   const store = createRadioStore(repository)
+  createRoot(container).render(<RadioApp store={store} />)
+}
 
-  const render = () => {
-    renderRadioScreen(store.getSnapshot(), (event) => store.onEvent(event))
-  }
-
-  const unsubscribe = store.subscribe(render)
-  render()
-  return unsubscribe
+function RadioApp({ store }: { store: RadioStore }) {
+  const state = useSyncExternalStore(store.subscribe, store.getSnapshot)
+  return <RadioScreen state={state} onEvent={store.onEvent} />
 }
 ```
 
@@ -330,7 +449,7 @@ export function mountRadioApp() {
 
 > Boswell·Foucher의 원칙 · 코드를 이해하는 시간 최소화
 
-- Kotlin(`shared`·`androidApp`·`feature/*`)·Swift(`iosApp`) 작성·수정·리뷰에 적용
+- Kotlin(`shared`·`androidApp`·`feature/*`·`desktopApp`)·Swift(`iosApp`)·TypeScript(`web`·`worker`) 작성·수정·리뷰에 적용
 - 예제는 Kotlin, 원칙은 언어 공통
 - [프로젝트 아키텍처 규칙](../../AGENTS.md) 준수
 
@@ -378,10 +497,11 @@ export function mountRadioApp() {
 
 ```kotlin
 // 나쁜 예
+val user = currentUser
 if (user != null) {
-  if (user.isActive) {
-    if (user.hasPermission) { ... }
-  }
+    if (user.isActive) {
+        if (user.hasPermission) { ... }
+    }
 }
 
 // 좋은 예
@@ -397,7 +517,7 @@ if (!user.hasPermission) return
 
 - 한 번만 쓰이는 자명한 중간 변수 제거
 - 변수 범위는 좁게, 선언은 첫 사용 위치 근처
-- Kotlin은 `var`보다 `val`, Swift는 `var`보다 `let` 우선
+- Kotlin은 `var`보다 `val`, Swift는 `var`보다 `let`, TypeScript는 `let`보다 `const` 우선
 - 변수를 다른 용도로 재사용 금지
 
 ### 코드 재구성
@@ -426,17 +546,17 @@ if (!user.hasPermission) return
   if (user.hasExpiredSubscription()) notifyUser(user, reason = SubscriptionExpired)
   ```
 
-#### Compose / SwiftUI 가독성
+#### Compose / SwiftUI / React 가독성
 
-- `@Composable`·SwiftUI `View`마다 역할 하나. 긴 화면은 섹션별로 분리
+- `@Composable`·SwiftUI `View`·React 컴포넌트마다 역할 하나. 긴 화면은 섹션별로 분리
 - 한 함수에서 UI와 상태·로직 처리 혼합 금지
 - Compose 매개변수 순서 — 데이터 → 이벤트 콜백(`onXxx`) → `Modifier`
 
 #### 테스트 코드 가독성
 
 - 테스트 이름에 상황과 기대 결과 명시
-- 나쁜 예 — `test_login()` (상황과 기대 결과 불명확)
-- 좋은 예 — `비밀번호가_비어있으면_로그인에_실패한다()`
+- 나쁜 예 — `test_stream()` (상황과 기대 결과 불명확)
+- 좋은 예 — `등록되지_않은_채널이면_ChannelNotFound를_반환한다()`
 - 가능하면 테스트당 단언 하나
 - 테스트 본문에 전체 시나리오 표현
 - 매직 넘버는 이름 있는 상수나 인라인 주석으로 설명
@@ -468,12 +588,21 @@ if (!user.hasPermission) return
 | 결정 | 선택 | 제거된 대안 | 사유 |
 |------|------|-------------|------|
 | 지원 OS | iOS 15+ / Android 9+ | iOS 14 최소 지원 | Xcode·Kotlin/Native 지원 범위와 일치 |
+| 차량용 | 미지원 | Android Auto·Android Automotive OS·CarPlay | 지원 범위에서 제외 |
 | KMP 전략 | 계약 계층만 공유 | Full KMP 로직 공유 | 모듈 경계 문제 최소화, Agent 동작 예측성 |
 | KMP 로거 | 공통 로거 제거, 플랫폼별 독립 운영 | Kermit commonMain | `commonMain` 구현 코드 최소화 |
 | Android 아키텍처 | ViewModel + Flow UDF | — | Agent 훈련 데이터와 Android 표준 관행 |
+| Android DI | Hilt | — | Android 표준 관행 |
+| Android 데이터 계층 | `:feature:core:data` 모듈 | `androidApp`에 구현 | feature 간 Repository 공유. [Android 데이터 모듈 ADR](../01_adr/android_data_module_adr.md) |
 | iOS 아키텍처 | MVVM + `ObservableObject` / `@Published` | `@Observable` | iOS 15 호환성, Agent 동작 예측성 |
-| iOS View 보유 방식 | `@StateObject` / `@ObservedObject` / `@Binding` | @State / @Bindable | iOS 15 호환성 |
+| iOS View 보유 방식 | `@StateObject` / `@ObservedObject` / `@Binding` | `@State` / `@Bindable` | iOS 15 호환성 |
 | 라우팅 | 플랫폼 네이티브 | — | 1인 개발 오버헤드 감소 |
 | iOS 브리지 | JetBrains Swift Export | Objective-C export | Kotlin 내장 기능으로 공유 타입 연동. [Swift Export ADR](../01_adr/ios_swift_export_adr.md) |
 | iOS KMP 소비 | Swift Repository 프로토콜 사용, KMP 타입은 Adapter/Mapping에 격리 | KMP 타입 직접 소비 | 생성된 Swift API 변경의 영향 범위 제한 |
+| iOS JSON 디코딩 | Swift Repository의 Codable. KMP는 `enum`·`sealed`·순수 함수만 사용 | KMP JSON 디코더를 Adapter에서 호출 | Alpha 기능 의존 범위 축소, 롤백 시 Repository 변경 없음 |
 | Feature 구조 | Android 전용 `feature/*` Gradle 모듈 | shared feature KMP 모듈 | Android UI 구현과 KMP 계약 분리 |
+| Desktop | Compose Multiplatform JVM 앱 하나로 macOS·Windows·Linux | macOS는 iOS 앱 실행 또는 SwiftUI 타겟 | Desktop 코드 하나 유지. 재생 엔진은 개발 중 결정. [Desktop 앱 ADR](../01_adr/desktop_app_adr.md) |
+| 서버 | Cloudflare Worker + Static Assets + Workers KV 무료 플랜 | — | 웹·API 같은 도메인, 운영 비용 최소 |
+| 웹 | TypeScript + Vite + React | 프레임워크 없는 TypeScript | `useSyncExternalStore`로 공통 스토어 구독 |
+| 제공 채널 | HTTPS 스트림으로 재생 가능한 채널만 | HTTP 허용·미디어 릴레이 | 지원 가능한 채널만 제공, 플랫폼 보안 기본값 유지 |
+| 편성표 지원 표시 | 채널 목록의 `supportsSchedule` | 편성표 API 오류로만 구분 | 클라이언트의 불필요한 요청·재시도 방지 |

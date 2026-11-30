@@ -8,6 +8,7 @@
 |---|---|
 | KMP·Android·iOS·Desktop·웹 구현 | [플랫폼 구현 예제](docs/03_dev/platform_implementation_guide.md) |
 | iOS 브리지·지원 버전 | [Swift Export ADR](docs/01_adr/ios_swift_export_adr.md) · [iOS 최소 지원 버전 ADR](docs/01_adr/ios_minimum_version_adr.md) |
+| Desktop 앱·Android 데이터 모듈 | [Desktop 앱 ADR](docs/01_adr/desktop_app_adr.md) · [Android 데이터 모듈 ADR](docs/01_adr/android_data_module_adr.md) |
 | 채널·편성표·재생 주소 API, 웹·Worker | [라디오 서버 설계와 공통 API 계약](docs/02_api/kmp_radio_server_architecture.md#공통-api) |
 | 빌드 산출물·첫 배포·운영 한도 | [배포와 운영](docs/04_ops/release_and_operations.md) |
 
@@ -40,6 +41,8 @@
 | JDK | 17 |
 | Android | Android 9.0 이상 · `minSdk = 28`, `targetSdk = 36`, `compileSdk = 37` |
 | iOS | iOS 15.0 이상 · 출시 빌드 검증은 Xcode 26.4 계열 |
+| Desktop | macOS·Windows·Linux · Compose Multiplatform JVM 앱 |
+| 차량용 | 미지원 · Android Auto·Android Automotive OS·CarPlay |
 | Mac | M 시리즈 · 빌드 서버 Mac Mini M1 |
 
 ### 1.1 출시 및 SDK 호환성
@@ -58,7 +61,7 @@
 ### 1.3 최초 Gradle 설정
 
 - `:androidApp`과 `:feature:*`는 AGP 내장 Kotlin 사용. `org.jetbrains.kotlin.android` 적용 금지
-- 루트 `plugins`에서 Kotlin 플러그인 버전 2.4.20 명시. 예시 `org.jetbrains.kotlin.multiplatform`, `org.jetbrains.kotlin.plugin.compose`
+- 루트 `plugins`에서 Kotlin 플러그인 버전 2.4.20을 `apply false`로 명시. 예시 `org.jetbrains.kotlin.multiplatform`, `org.jetbrains.kotlin.plugin.compose`
 - AGP 9.2 기본 KGP는 2.2.10. 루트 플러그인으로 KGP를 2.4.20에 맞춤. [AGP 내장 Kotlin과 KGP 버전](https://developer.android.com/build/migrate-to-built-in-kotlin#kotlin-version)
 
 ## 2. 문서와 디자인 규칙
@@ -69,6 +72,7 @@
 - KMP 경계·iOS 브리지·DI·Gradle 모듈 구조·지원 OS 변경은 §6에 따라 ADR 기록
 - 코드·문서에 실제 API 키 등 인증 정보 금지. 환경 변수 예시는 자리표시자 사용
 - 로컬 환경 변수 파일·keystore·provisioning profile·서명 키는 커밋 제외
+- Firebase 설정 파일 `google-services.json`·`GoogleService-Info.plist`는 비공개 저장소에서만 커밋. 공개 전환 시 제외
 - 공통 브랜드·색상·타이포그래피·레이아웃 적용. 단위·컴포넌트 크기·플랫폼 제약은 플랫폼 문서 우선
 - 디자인 토큰 변경은 별도 구현 작업. 디자인 문서 규칙만 갱신할 때는 문서만 수정
 - 출처·사용 권한을 확인한 폰트만 사용. 추가·교체 정책은 ADR 기록
@@ -80,11 +84,11 @@
 ### 3.1 `shared`
 
 - 플러그인 `org.jetbrains.kotlin.multiplatform`, `com.android.kotlin.multiplatform.library`
-- `:desktopApp`에서 사용 시 JVM 타겟 추가. iOS 모델 사용 시 §4.3 적용
+- `:desktopApp`용 JVM 타겟 추가. iOS에서 사용하는 범위는 §4.3 적용
 - 모델·Repository 계약은 `src/commonMain/kotlin`의 `model`·`repository`, 공통 계약 테스트는 `src/commonTest/kotlin`
 - 플랫폼 소스 세트는 `src/androidMain/kotlin`·`src/iosMain/kotlin`
 - `com.android.application`, Activity·Application 등 앱 진입점, Repository 구현체 금지
-- HTTP·TCP 소켓·미디어 플레이어·Wi-Fi·백그라운드 생명주기는 각 플랫폼 모듈에서 구현
+- HTTP·JSON 디코딩·미디어 플레이어·네트워크 상태·백그라운드 생명주기는 각 플랫폼 모듈에서 구현
 
 ### 3.2 `androidApp`
 
@@ -95,11 +99,13 @@
 
 ### 3.3 `feature/*`
 
-- 목표 모듈 `:feature:core:ui`·`:feature:main`·`:feature:playback`·`:feature:info`·`:feature:settings`
+- 목표 모듈 `:feature:core:ui`·`:feature:core:data`·`:feature:main`·`:feature:playback`·`:feature:info`·`:feature:settings`
 - 모든 feature 모듈을 `settings.gradle.kts`에 등록
 - Android 라이브러리 `com.android.library`, `implementation(project(":shared"))`, `minSdk = 28`
 - KMP 플러그인 적용과 iOS 코드 생성 금지
 - ViewModel·Screen·전용 Hilt 바인딩은 해당 feature에 배치
+- KMP Repository의 Android 구현·HTTP 클라이언트·JSON DTO·Hilt 바인딩은 `:feature:core:data`. [Android 데이터 모듈 ADR](docs/01_adr/android_data_module_adr.md)
+- 다른 feature는 `:shared`의 Repository 인터페이스에만 의존. `:feature:core:data` 의존 금지
 - `BuildConfig` 등 앱 전용 값의 계약은 feature, 구현과 DI 조립은 `androidApp` composition root
 - 화면은 Jetpack Compose와 Material 3 Expressive. 테마는 `:feature:core:ui`
 - 재생과 백그라운드 재생 제어는 `:feature:playback`에서 Media3 사용
@@ -108,24 +114,26 @@
 
 - SwiftUI 앱 진입점, AVPlayer 재생. `IPHONEOS_DEPLOYMENT_TARGET = 15.0` 명시
 - iOS 26 이상은 Liquid Glass, 이전 지원 버전은 기본 SwiftUI
-- `Adapter/`·`Mapping/`에서 공유 타입을 Swift 타입으로 변환
+- `Repository/`는 공통 API JSON을 Codable로 Swift 타입에 디코딩
+- `Adapter/`·`Mapping/`에서 공유 `enum`·`sealed` 타입과 순수 함수를 Swift 타입으로 감싸 제공
 - `Repository/`·`ViewModel/`·`View/`·`AppContainer.swift`는 Swift 타입 사용
 - 브리지는 §4.3, Repository·DI는 §4.5 적용
 
 ### 3.5 `desktopApp`
 
-- Compose Multiplatform JVM 앱. `:shared`의 모델과 계약 사용
-- 창·화면·API 클라이언트·macOS·Windows·Linux 재생 어댑터 배치
-- 화면 상태·DI는 §4.6.2. 모듈 추가는 §6의 ADR 대상
+- Compose Multiplatform JVM 앱 하나로 macOS·Windows·Linux 지원. `:shared`의 모델과 계약 사용
+- 창·화면·API 클라이언트·재생 어댑터 배치. 재생 엔진은 개발 중 결정
+- 화면 상태·DI는 §4.6.2. [Desktop 앱 ADR](docs/01_adr/desktop_app_adr.md)
 
 ### 3.6 `web`과 `worker`
 
-- 웹은 TypeScript + Vite. React 선택. 채널 목록·편성표·재생 화면 제공
+- 웹은 TypeScript + Vite + React. 채널 목록·편성표·재생 화면 제공
 - 웹은 같은 도메인의 `/api/v1/*` 사용. Vite 결과물은 Static Assets로 `/`에서 제공
 - 웹 화면 상태·DI는 §4.6.3 적용
 - Worker는 Cloudflare Workers 무료 플랜의 TypeScript 백엔드. `/api/v1/*`로 채널 목록·편성표·재생 주소 제공
-- Cron Trigger·Workers KV로 편성표와 재사용 가능한 재생 주소 관리
+- Cron Trigger로 편성표 수집. Workers KV에 편성표와 재사용 가능한 재생 주소 보관
 - 플레이어는 방송 스트림 서버에 직접 연결. 웹은 채널별 HTTPS 재생과 hls.js 사용 시 HLS 리소스 CORS 검증. [플랫폼별 재생](docs/02_api/kmp_radio_server_architecture.md#플랫폼별-재생)
+- 제공 채널은 HTTPS 스트림으로 재생 가능한 채널만. 앱의 cleartext 허용·ATS 예외 추가 금지
 
 ## 4. 아키텍처
 
@@ -158,10 +166,11 @@
 - iOS 공유 타입은 Kotlin 2.4.20 내장 Swift Export 사용
 - 생성된 `Shared`는 `iosApp/Adapter`·`iosApp/Mapping`에서만 import. 해당 경로에는 KMP 타입 처리 파일만 배치
 - SwiftUI View·ViewModel·Repository 구현체·AppContainer의 KMP 모듈 import 금지
-- 채널·편성표·재생 주소 DTO, `enum`·`sealed` 타입을 Swift 타입으로 변환
+- iOS의 `Shared` 사용 범위는 `enum`·`sealed` 타입과 순수 mapper·validator
+- 공통 API JSON 디코딩은 Swift Repository의 Codable 사용. KMP DTO로 디코딩 금지
 - `sealed class`·`sealed interface`는 생성된 `sealedType()`으로 모든 경우 분기. 타입 이름·시그니처는 생성 모듈에서 확인. [Kotlin 2.4.20의 sealed 타입 지원](https://kotlinlang.org/docs/whatsnew2420.html#sealed-classes)
 - Swift에서 KMP Repository 생성·호출·구현 금지
-- 다른 Kotlin `suspend fun` 호출 시 Adapter/Mapping에서 생성된 `async` 시그니처와 오류·취소 동작 확인
+- Adapter/Mapping에서는 동기 순수 함수만 호출. Kotlin `suspend fun` 호출 필요 시 ADR
 - Swift Export 공개 API에 `Flow`·`StateFlow`·`SharedFlow` 노출 금지
 
 #### 4.3.2 iOS 15 Swift concurrency
@@ -178,7 +187,7 @@
 - 생성 API 변경에 따른 Swift 수정은 Adapter/Mapping에서 처리. [Swift Export ADR](docs/01_adr/ios_swift_export_adr.md)
 - 초기 연동 시 Apple Silicon 시뮬레이터 빌드·Adapter/Mapping 컴파일 확인
 - 출시 전 Xcode 26.4 계열로 시뮬레이터 빌드와 iOS 기기용 Release Archive 확인
-- iOS 15에서 공유 타입 변환·채널 조회·재생 검증
+- iOS 15에서 Adapter/Mapping 동작·채널 조회·재생 검증
 
 ### 4.4 Android 아키텍처 규칙
 
@@ -199,9 +208,9 @@
 
 #### 4.4.3 Repository 구현
 
-- Android 전용 모듈에서 KMP Repository 인터페이스 구현
-- Retrofit·Room·DataStore·Firebase 등 Android/JVM 의존성 사용 가능. Hilt 바인딩은 같은 feature 또는 data 모듈에 배치
-- `CancellationException` 재전파. 복구 가능한 예외는 도메인 결과로 변환. [Android Repository 예제](docs/03_dev/platform_implementation_guide.md#android-repository)
+- `:feature:core:data`에서 KMP Repository 인터페이스 구현. Hilt 바인딩도 같은 모듈에 배치
+- Retrofit·Room·DataStore·Firebase 등 Android/JVM 의존성 사용 가능
+- `CancellationException` 재전파. 복구 가능한 예외는 도메인 결과로 변환. HTTP 오류는 상태와 `error.code`로 변환. [Android Repository 예제](docs/03_dev/platform_implementation_guide.md#android-repository)
 
 ### 4.5 iOS 아키텍처 규칙
 
@@ -209,7 +218,8 @@
 - ViewModel 소유 View는 `@StateObject`, 참조하는 자식 View는 `@ObservedObject`, 값 바인딩은 `@Binding`
 - iOS 16 이상 전용 API는 가용성 분기와 iOS 15 fallback 적용
 - iOS 17 Observation·`@Observable`·`@Bindable` 금지. 최소 iOS 17 이상으로 변경 시 ADR 승인과 별도 마이그레이션 PR로 전환 검토
-- Repository는 `URLSession` 등 iOS API 사용. ViewModel과는 Swift 타입만 교환
+- Repository는 `URLSession` 등 iOS API와 Codable 사용. ViewModel과는 Swift 타입만 교환
+- Repository의 도메인 실패는 `XxxResultSwift` enum으로 반환. `throws`는 취소 전파에만 사용
 - SwiftUI App 진입점의 `AppContainer`에서 Repository 조립
 - ViewModel 생성자에 Swift Repository 프로토콜 타입으로 주입
 - Preview·테스트는 Mock Repository 주입
@@ -224,6 +234,7 @@
 - Android·iOS·Desktop·웹은 UDF 적용. 앱 진입점에서 Repository를 조립해 ViewModel·스토어에 주입
 - 화면은 사용자 입력 전달과 읽기 전용 상태 표시 담당
 - 공통 동작의 초기 상태·입력 의미·상태 전이·오류 처리·재시도 조건 통일
+- 재생 주소 갱신·재시도 수치는 [재생 주소 조회와 갱신](docs/02_api/kmp_radio_server_architecture.md#재생-주소-조회와-갱신) 기준
 - Android·iOS 공통 State·Event·Effect의 이름과 의미 통일. State 필드명·기본값·null 허용 의미도 일치. 공통 필드 변경은 같은 PR에 반영
 - UI 타입은 각 앱에서 정의. 네이티브 공통 계약 타입은 `shared/commonMain`에 배치 가능
 - iOS View·ViewModel에 공유 타입 직접 노출 금지. 웹은 공통 HTTPS JSON 계약 사용
@@ -243,7 +254,7 @@
 - Vite 진입점에서 `/api/v1/*` 클라이언트를 쓰는 Repository 생성. TypeScript 스토어 팩토리에 주입
 - Repository는 공통 계약에 맞춰 JSON 해석
 - 스토어는 입력 처리 함수와 읽기 전용 상태 조회·구독 API 제공
-- 화면은 상태 구독, 제거 시 구독 해제. React는 `useSyncExternalStore` 사용 가능. [React 스토어 구독](https://react.dev/reference/react/useSyncExternalStore)
+- React 화면은 `useSyncExternalStore`로 스토어 구독. 제거 시 구독 해제. [React 스토어 구독](https://react.dev/reference/react/useSyncExternalStore)
 - 웹 빌드 검증에 TypeScript 타입 검사 포함. [Vite 타입 검사](https://vite.dev/guide/features#transpile-only) · [웹 스토어 예제](docs/03_dev/platform_implementation_guide.md#웹-스토어)
 
 ### 4.7 로깅
@@ -308,11 +319,11 @@ ADR 필수 항목 · 배경, 결정, 대안, 영향 범위, 마이그레이션·
 
 ## 7. 의사결정 이력
 
-지원 OS·KMP 공유 범위·상태 관리·라우팅·iOS 브리지의 선택 근거는 [아키텍처 결정 이력](docs/03_dev/platform_implementation_guide.md#아키텍처-결정-이력) 참고
+지원 OS·KMP 공유 범위·상태 관리·라우팅·iOS 브리지·Desktop·서버·웹·제공 채널의 선택 근거는 [아키텍처 결정 이력](docs/03_dev/platform_implementation_guide.md#아키텍처-결정-이력) 참고
 
 ## 8. 코드 가독성
 
-- Kotlin·Swift는 역할이 드러나는 이름, 좁은 변수 범위, 가드 절 사용
+- Kotlin·Swift·TypeScript는 역할이 드러나는 이름, 좁은 변수 범위, 가드 절 사용
 - 중첩 최대 2단계, 한 줄 최대 100자
 - 함수·UI 컴포넌트마다 역할 하나. 주석은 구현 이유, 테스트명은 상황과 기대 결과 명시
 - [코드 가독성 가이드](docs/03_dev/platform_implementation_guide.md#코드-가독성)
