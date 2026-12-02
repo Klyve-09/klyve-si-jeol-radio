@@ -1,4 +1,5 @@
 .DS_Store
+/.idea/
 /reference/modio-apk/
 /reference/radio.bsod.kr/
 
@@ -21,3 +22,5 @@ keystore.properties
 *.p12
 *.pfx
 *.p8
+
+klyve-si-jeol-radio.iml
