@@ -7,26 +7,28 @@ Android·iOS·Desktop·웹·공통 서버 용어. [모듈 경계와 버전 기�
 | 용어 | 뜻과 쓰임 |
 |---|---|
 | ADR | Architecture Decision Record. 결정·이유·대안·영향·적용·롤백 기록 |
-| KMP | Kotlin Multiplatform. Android·Desktop에 채널·편성표·재생 주소 모델과 계약, iOS에 `enum`·`sealed`·순수 함수 공유 |
-| `shared/commonMain` | KMP 공통 소스 세트. DTO·Repository 계약·오류/결과 타입·순수 변환/검증 배치 |
-| DTO | Data Transfer Object. 모듈·API 경계를 오가는 데이터 타입 |
+| KMP | Kotlin Multiplatform. Android·Desktop에 채널·편성표·재생 주소 계약 모델·Repository 계약·순수 Reducer, iOS에 `enum`·`sealed`·순수 함수 공유 |
+| `shared/commonMain` | KMP 공통 소스 세트. 계약 모델·Repository 계약·오류/결과 타입·순수 변환/검증·핵심 도메인 전이 순수 Reducer 배치 |
+| JSON DTO | 플랫폼 데이터 계층의 JSON 직렬화·역직렬화 전용 타입. `:shared` 계약 모델과 분리 |
 | Repository 인터페이스 | 데이터 조회·처리 계약. Android 구현체는 KMP 인터페이스 사용 |
 | Swift Repository 프로토콜 | 공통 Repository 계약에 대응하는 Swift 선언. iOS 구현체와 ViewModel의 연결 계약 |
 | 일회성 API | 호출당 결과 하나. 비동기는 Kotlin `suspend fun`·Swift `async` 사용 가능 |
 | Swift Export | Kotlin 선언을 Swift로 내보내는 기능. 이 프로젝트의 생성 모듈은 `Shared` |
 | Adapter/Mapping | 생성된 `Shared`의 `enum`·`sealed` 타입과 순수 함수를 Swift 타입으로 감싸는 경계 |
 | Codable | Swift의 JSON 인코딩·디코딩 프로토콜. iOS Repository의 공통 API 응답 해석 |
-| DI | Dependency Injection, 의존성 주입. Android는 Hilt, iOS는 `AppContainer`에서 조립 후 생성자 주입 |
-| Hilt | Android DI 라이브러리. Repository 바인딩은 `:feature:core:data` |
+| DI | Dependency Injection, 의존성 주입. Android는 Hilt(KSP), iOS는 `AppContainer`, Desktop·웹은 진입점에서 조립 후 생성자 주입 |
+| Hilt | Android DI 라이브러리. AGP 9 내장 Kotlin에서 KSP 사용. Repository 바인딩은 `:feature:core:data` |
+| KSP | Kotlin Symbol Processing. AGP 9 내장 Kotlin에서 Hilt·Room 코드 생성에 사용 |
 | `AppContainer` | iOS SwiftUI 앱 진입점에서 Repository를 조립하고 ViewModel을 만드는 객체 |
-| `AndroidNavigationRoot` | Android 화면 이동과 토스트·스낵바 표시를 담당하는 최상위 Composable |
+| `AndroidNavigationRoot` | Android 화면 이동, 미니 플레이어 조립, 토스트·스낵바 표시를 담당하는 최상위 Composable |
 | Compose Multiplatform | JetBrains의 Kotlin UI 프레임워크. `:desktopApp`의 macOS·Windows·Linux 화면 |
 | Liquid Glass | iOS 26 이상의 시스템 디자인. iOS 15~25는 기본 SwiftUI |
+| Rive | 상태 머신 기반 인터랙티브 벡터 그래픽 런타임. Android·iOS 인터랙티브 컴포넌트 전용 |
 | UI | User Interface, 화면과 사용자 조작 요소 |
-| MVVM | Model–View–ViewModel. iOS의 화면과 화면 상태 처리 분리 |
-| ViewModel | Event를 처리하고 화면에 State·Effect를 전달하는 플랫폼별 객체 |
-| UDF | Unidirectional Data Flow, 단방향 데이터 흐름. Android는 화면 → Event → ViewModel → State → 화면 |
-| State·Event·Effect | State는 화면 상태, Event는 입력, Effect는 이동·토스트 등 일회성 UI 동작 |
+| MVI | Model–View–Intent. 전 플랫폼 공통 단방향 상태 관리 패턴(`State`·`Intent`·`Effect`·`Reducer`) |
+| ViewModel | `Intent`를 처리하고 순수 `Reducer`·Repository로 `State`·`Effect`를 갱신하는 플랫폼별 MVI 컨테이너 |
+| UDF | Unidirectional Data Flow, 단방향 데이터 흐름. 전 클라이언트 화면 → `Intent` → ViewModel/스토어 → `State` → 화면 |
+| `State`·`Intent`·`Effect`·`Reducer` | `State`는 화면 상태, `Intent`는 사용자 입력, `Effect`는 이동·토스트 등 일회성 UI 동작, `Reducer`는 순수 상태 전이 함수 |
 | DB | Database, 데이터베이스. 저장 구현은 플랫폼 계층 |
 | C4 | Context·Containers·Components·Code. 서버 설계에는 C1 시스템·C2 컨테이너·C3 Worker 구성도 포함. [C4 모델](https://c4model.com/diagrams) |
 
@@ -69,7 +71,9 @@ Android·iOS·Desktop·웹·공통 서버 용어. [모듈 경계와 버전 기�
 | CORS | Cross-Origin Resource Sharing, 교차 출처 리소스 공유. hls.js 사용 시 재생 목록·미디어 조각·키의 접근 허용 확인 |
 | hls.js | 브라우저 내장 HLS가 없을 때 쓰는 JavaScript HLS 재생 라이브러리 |
 | AVPlayer | Apple의 미디어 재생 API. iOS 재생 |
-| Media3 ExoPlayer | AndroidX 미디어 재생 라이브러리. Android 재생과 백그라운드 재생 제어 |
+| Media3 ExoPlayer | AndroidX 미디어 재생 라이브러리. Android 재생·백그라운드 제어·커스텀 `BaseAudioProcessor` DSP 연결 |
+| DSP | Digital Signal Processing. `native/tube_dsp/` C++17 코어로 60년대 독일 진공관 라디오 음색 처리 |
+| `AVAudioEngine` | Apple의 저수준 오디오 그래프 API. iOS 2차 진공관 DSP 파이프라인의 실시간 PCM 처리에 사용 |
 | 재생 어댑터 | 플랫폼 플레이어 연결과 재생 중 주소 교체를 맡는 플랫폼 코드 |
 
 ## 빌드와 배포
@@ -114,7 +118,7 @@ Android·iOS·Desktop·웹·공통 서버 용어. [모듈 경계와 버전 기�
 
 | 폴더 | 약어의 뜻 | 문서 |
 |---|---|---|
-| `01_adr/` | Architecture Decision Record · 아키텍처 결정 기록 | [iOS 최소 지원 버전](01_adr/ios_minimum_version_adr.md) · [Swift Export](01_adr/ios_swift_export_adr.md) · [Desktop 앱](01_adr/desktop_app_adr.md) · [Android 데이터 모듈](01_adr/android_data_module_adr.md) |
+| `01_adr/` | Architecture Decision Record · 아키텍처 결정 기록 | [iOS 최소 지원 버전](01_adr/ios_minimum_version_adr.md) · [Swift Export](01_adr/ios_swift_export_adr.md) · [Desktop 앱](01_adr/desktop_app_adr.md) · [Android 데이터 모듈](01_adr/android_data_module_adr.md) · [Rive UI 런타임](01_adr/rive_ui_runtime_adr.md) · [진공관 오디오 DSP](01_adr/tube_audio_dsp_adr.md) |
 | `02_api/` | Application Programming Interface · 애플리케이션 프로그래밍 인터페이스 | [서버 설계·C4 구성도](02_api/kmp_radio_server_architecture.md) · [공통 API 계약](02_api/kmp_radio_server_architecture.md#공통-api) |
-| `03_dev/` | Development · 개발 | [플랫폼 예제·코드 가독성](03_dev/platform_implementation_guide.md) |
+| `03_dev/` | Development · 개발 | [플랫폼 예제·코드 가독성](03_dev/platform_implementation_guide.md) · [웹·Worker 설치](03_dev/web_worker_installation_guide.md) |
 | `04_ops/` | Operations · 운영 | [플랫폼별 배포·운영 기준](04_ops/release_and_operations.md) |

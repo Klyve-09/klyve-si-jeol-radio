@@ -6,10 +6,10 @@
 
 ## KMP Repository
 
-- `shared/commonMain`의 계약·결과 타입·순수 mapper
+- `shared/commonMain`의 계약 모델·결과 타입·순수 mapper·핵심 도메인 전이 순수 Reducer
 - 편성표 조회도 같은 형식으로 추가
 - 채널 모델 이름은 코루틴 `Channel`과 겹치지 않게 `RadioChannel`
-- `classifyApiError`는 모든 플랫폼이 HTTP 상태와 `error.code`를 같은 규칙으로 해석하는 순수 함수
+- `classifyApiError`와 `reducePlayback`은 부작용 없는 동기 순수 함수로 Android·iOS·Desktop 공통 사용
 
 ```kotlin
 interface RadioRepository {
@@ -55,6 +55,36 @@ fun classifyApiError(httpStatus: Int, code: String?): RadioError = when (code) {
     "STREAM_UNAVAILABLE" -> RadioError.StreamUnavailable
     else -> RadioError.Unknown(httpStatus) // 모르는 code는 HTTP 상태로 판단
 }
+
+enum class PlaybackPhase { IDLE, LOADING, PLAYING, ERROR }
+
+sealed interface PlaybackAction {
+    data object PlayRequested : PlaybackAction
+    data object StreamReady : PlaybackAction
+    data class Failed(val error: RadioError) : PlaybackAction
+}
+
+sealed interface PlaybackCommand {
+    data object FetchStream : PlaybackCommand
+    data object StartPlayer : PlaybackCommand
+}
+
+data class PlaybackTransition(
+    val nextPhase: PlaybackPhase,
+    val command: PlaybackCommand? = null,
+)
+
+fun reducePlayback(
+    current: PlaybackPhase,
+    action: PlaybackAction,
+): PlaybackTransition = when (action) {
+    PlaybackAction.PlayRequested ->
+        PlaybackTransition(PlaybackPhase.LOADING, command = PlaybackCommand.FetchStream)
+    PlaybackAction.StreamReady ->
+        PlaybackTransition(PlaybackPhase.PLAYING, command = PlaybackCommand.StartPlayer)
+    is PlaybackAction.Failed ->
+        PlaybackTransition(PlaybackPhase.ERROR, command = null)
+}
 ```
 
 ## Swift Export 설정
@@ -89,9 +119,9 @@ class XxxViewModel @Inject constructor(
     private val _effect = Channel<XxxEffect>()
     val effect = _effect.receiveAsFlow()
 
-    fun onEvent(event: XxxEvent) = viewModelScope.launch {
+    fun onIntent(intent: XxxIntent) = viewModelScope.launch {
         _state.update { it.copy(isLoading = true) }
-        // Repository 호출, State 갱신, Effect 전송
+        // Reducer 호출, Repository 호출, State 갱신, Effect 전송
     }
 }
 ```
@@ -310,8 +340,8 @@ final class XxxViewModel: ObservableObject {
         self.repo = repo
     }
 
-    func onEvent(_ event: XxxEvent) async {
-        // State 갱신, Repository 호출, Effect 처리
+    func onIntent(_ intent: XxxIntent) async {
+        // Reducer 호출, Repository 호출, State 갱신, Effect 처리
     }
 
     func consumeEffect() {
@@ -339,10 +369,8 @@ struct XxxView: View {
 
     var body: some View {
         content
-            .onAppear {
-                Task {
-                    await viewModel.onEvent(.onAppear)
-                }
+            .task {
+                await viewModel.onIntent(.onAppear)
             }
     }
 
@@ -415,7 +443,7 @@ fun main() {
 
             RadioScreen(
                 state = state,
-                onEvent = { event -> radioViewModel.onEvent(event) },
+                onIntent = { intent -> radioViewModel.onIntent(intent) },
             )
         }
     }
@@ -424,6 +452,7 @@ fun main() {
 
 ## 웹 스토어
 
+- [웹·Worker 설치와 폴더 구조](web_worker_installation_guide.md)
 - Vite 진입점에서 HTTP Repository를 스토어에 주입
 - `getSnapshot()`은 상태 변경 전까지 동일한 읽기 전용 객체 반환
 - `subscribe`·`getSnapshot`은 스토어 생성 시 한 번 만든 함수 사용. 렌더마다 새 함수를 넘기면 매번 재구독
@@ -441,7 +470,7 @@ export function mountRadioApp(container: HTMLElement) {
 
 function RadioApp({ store }: { store: RadioStore }) {
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot)
-  return <RadioScreen state={state} onEvent={store.onEvent} />
+  return <RadioScreen state={state} onIntent={store.onIntent} />
 }
 ```
 
@@ -589,13 +618,17 @@ if (!user.hasPermission) return
 |------|------|-------------|------|
 | 지원 OS | iOS 15+ / Android 9+ | iOS 14 최소 지원 | Xcode·Kotlin/Native 지원 범위와 일치 |
 | 차량용 | 미지원 | Android Auto·Android Automotive OS·CarPlay | 지원 범위에서 제외 |
-| KMP 전략 | 계약 계층만 공유 | Full KMP 로직 공유 | 모듈 경계 문제 최소화, Agent 동작 예측성 |
+| KMP 전략 | 계약 계층과 핵심 도메인 전이 순수 Reducer만 공유 | Full KMP 로직·ViewModel 공유 | 모듈 경계 문제 최소화, Swift Export Alpha 격리, Agent 동작 예측성 |
 | KMP 로거 | 공통 로거 제거, 플랫폼별 독립 운영 | Kermit commonMain | `commonMain` 구현 코드 최소화 |
-| Android 아키텍처 | ViewModel + Flow UDF | — | Agent 훈련 데이터와 Android 표준 관행 |
-| Android DI | Hilt | — | Android 표준 관행 |
+| 상태 관리 | 전 플랫폼 DI + MVI 단방향(`State`·`Intent`·`Effect`·`Reducer`) | 플랫폼별 상이한 패턴 | 클라이언트 간 상태 전이·테스트 기준 통일 |
+| Android 아키텍처 | Hilt(KSP) + MVI ViewModel(`StateFlow`·`Channel`) | kapt 기반 Hilt | AGP 9 내장 Kotlin 호환, Android 표준 관행 |
+| Android 내비게이션 | Navigation Compose(type-safe 라우트) | Navigation 3 | 안정성·Hilt 연동 검증 |
+| Android feature 간 재생 연결 | `AndroidNavigationRoot` Scaffold 미니 플레이어·콜백 조립 | 별도 재생 계약 모듈 추가 | feature 간 직접 의존 차단, 모듈 수 유지 |
 | Android 데이터 계층 | `:feature:core:data` 모듈 | `androidApp`에 구현 | feature 간 Repository 공유. [Android 데이터 모듈 ADR](../01_adr/android_data_module_adr.md) |
-| iOS 아키텍처 | MVVM + `ObservableObject` / `@Published` | `@Observable` | iOS 15 호환성, Agent 동작 예측성 |
+| iOS 아키텍처 | MVI + `ObservableObject` / `@Published` | `@Observable` | iOS 15 호환성, Agent 동작 예측성 |
 | iOS View 보유 방식 | `@StateObject` / `@ObservedObject` / `@Binding` | `@State` / `@Bindable` | iOS 15 호환성 |
+| Rive UI 런타임 | Android·iOS 인터랙티브 컴포넌트 전용, 네이티브 UI 셸 유지 | 전체 화면 Rive 또는 Desktop·웹 확장 | Material 3 Expressive·Liquid Glass 유지, Desktop JNI·웹 WASM 부담 회피. [Rive UI 런타임 ADR](../01_adr/rive_ui_runtime_adr.md) |
+| 진공관 오디오 DSP | `native/tube_dsp/` C++17 코어 + Android Media3 `BaseAudioProcessor` / iOS `AVAudioEngine`(2차, FFmpeg LGPL 또는 경량 HLS 파서 + `AudioToolbox`) | iOS `MTAudioProcessingTap` 또는 Android `AudioEffect` 단독 | HLS에서 `MTAudioProcessingTap` 미지원 회피, 양 플랫폼 동일 음색·락-프리 처리. [진공관 오디오 DSP ADR](../01_adr/tube_audio_dsp_adr.md) |
 | 라우팅 | 플랫폼 네이티브 | — | 1인 개발 오버헤드 감소 |
 | iOS 브리지 | JetBrains Swift Export | Objective-C export | Kotlin 내장 기능으로 공유 타입 연동. [Swift Export ADR](../01_adr/ios_swift_export_adr.md) |
 | iOS KMP 소비 | Swift Repository 프로토콜 사용, KMP 타입은 Adapter/Mapping에 격리 | KMP 타입 직접 소비 | 생성된 Swift API 변경의 영향 범위 제한 |
